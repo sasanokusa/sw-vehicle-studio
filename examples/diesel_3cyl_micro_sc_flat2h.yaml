@@ -1,0 +1,394 @@
+swvs_version: "1.0"
+name: "SWVS 3Cyl MicroSC Flat2H"
+description: "v5 Super-Flat Pancake 6W x 2H x 5L (1.50m x 0.50m x 1.25m, ONLY 2 BLOCKS TALL!) 60-atm 3-Cyl Large-Pump Car Engine: Inline-3 (0 manifold bridges!), 0 Air Pipes (direct Filter->Pump->AirM!), Flat Top 3x3 Electric Radiator, Internal Clutch + Flush Side 2x4 (8-pin) Automotive ECU (50 vox / 46kg in-game!)."
+editor_offset_y: 0.25
+
+bodies:
+  - id: main
+    unique_id: 1
+    structures:
+      # Test bench base skid plate (11x1x10, X=-5..5, Z=-6..3, Y=0)
+      # Complete Super-Flat 2-BLOCK-TALL Drop-In Car Engine sits inside ONE 6W x 2H x 5L box:
+      #   X = -4..1 (6W), Y = 2..3 (ONLY 2H = 0.50m!!), Z = -1..3 (5L)
+      #   Includes: 42-vox core+clutch (45kg) + flush side 2x4 Automotive ECU (X=1, Y=2..3, Z=-1..2) = 50 vox total!
+      - kind: box
+        part: 01_block_weight
+        from: [-5, 0, -6]
+        to: [5, 0, 3]
+        color: "334155"
+
+      # Engine mounting pedestal rail at Y=1 under engine core (X=-3..0, Z=0..3)
+      - kind: box
+        part: 01_block
+        from: [-3, 1, 0]
+        to: [0, 1, 3]
+        color: "475569"
+
+      # Front operator instrument console wall at Z=-6 (Y=1)
+      - kind: box
+        part: 01_block
+        from: [-5, 1, -6]
+        to: [5, 1, -6]
+        color: "1e293b"
+
+      # Support pedestal under Gear button & Temp display at (3, 1, -5..-4)
+      - kind: points
+        part: 01_block
+        color: "1e293b"
+        points:
+          - [3, 1, -5]
+          - [3, 1, -4]
+
+    parts:
+      # =====================================================================
+      # v5 SUPER-FLAT 2-BLOCK-TALL (0.50m!) 6W x 2H x 5L ALL-IN-ONE POWERPACK
+      # Bounding Box: X = -4..1 (6W), Y = 2..3 (ONLY 2H = 0.50m!), Z = -1..3 (5L)
+      #   - ZERO manifold bridges (Inline-3 cylinders touch directly!)
+      #   - ZERO air pipes (air_filter -> water_pump_large -> air_man ALL direct!)
+      #   - Flat top-mount 3x1x3 electric radiator at Y=3
+      #   - Core + Clutch: ONLY 42 voxels / 45.0 kg
+      #   - Flush side 2x4 (8-pin) Automotive ECU at X=1, Y=2..3, Z=-1..2
+      #   - Total All-in-One: 50 voxels / 46.0 kg in Stormworks (0 overhang!)
+      #   - Copy ONE box X=-4..1, Y=2..3, Z=-1..3 directly into any low-hood car!
+      # =====================================================================
+
+      # 1. Inline-3 Crankshafts (3), Internal Rear Clutch (1), Drive Belt (1), Starter (1)
+      - { id: clutch,     part: modular_engine_clutch,     pos: [0, 3, -1], local_y: "-z", local_x: "+x", color: "f59e0b" }
+      - { id: crank_1,    part: modular_engine_crankshaft, pos: [0, 3, 0],  local_y: "+z", local_x: "+x", color: "64748b" }
+      - { id: crank_2,    part: modular_engine_crankshaft, pos: [0, 3, 1],  local_y: "+z", local_x: "+x", color: "64748b" }
+      - { id: crank_3,    part: modular_engine_crankshaft, pos: [0, 3, 2],  local_y: "+z", local_x: "+x", color: "64748b" }
+      - { id: drive_belt, part: modular_engine_drive_belt, pos: [0, 3, 3],  local_y: "+z", local_x: "+x", color: "f59e0b" }
+      - { id: starter,    part: modular_engine_starter,    pos: [1, 3, 3],  local_y: "+x", local_z: "+z", color: "eab308" }
+
+      # 2. Horizontal Inline-3 Cylinders (ALL 3 touch directly on +/-Z -> ZERO manifold bridges!)
+      - { id: cyl_1, part: modular_engine_cylinder_straight, pos: [-1, 3, 0], local_y: "-x", local_z: "+z", color: "334155" }
+      - { id: cyl_2, part: modular_engine_cylinder_straight, pos: [-1, 3, 1], local_y: "-x", local_z: "+z", color: "334155" }
+      - { id: cyl_3, part: modular_engine_cylinder_straight, pos: [-1, 3, 2], local_y: "-x", local_z: "+z", color: "334155" }
+
+      # 3. TRUE 60.0 ATM Large Fluid Pump Supercharger — 0-PIPE DIRECT IN & 0-PIPE DIRECT OUT!
+      # air_flt (-4,3,2) ==0 pipes==> sc_pump_lg (-3..-2, 2..3, 2..3) ==0 pipes==> air_man (-1,3,3) -> cyl_3 (-1,3,2)
+      - { id: sc_pump_lg, part: water_pump_large,            pos: [-3, 2, 2], local_x: "-z", local_y: "+y", local_z: "+x", color: "ef4444" }
+      - { id: air_flt,    part: air_filter,                  pos: [-4, 3, 2], local_y: "-x", local_x: "+z", color: "f87171" }
+      - { id: air_man,    part: modular_engine_air_manifold, pos: [-1, 3, 3], local_y: "+z", local_z: "-x", color: "dc2626" }
+
+      # 4. Flat Top-Mount 3x1x3 Electric Radiator (Y=3, X=-4..-2, Z=-1..1) + Bottom-Layer Belt Cooling (Y=2)
+      # cool_pump.clutch_pressure wired directly to crank_1.rps (0 ECU pins!)
+      - { id: rad,       part: fluid_radiator_electric,         pos: [-3, 3, 0],  local_x: "-x", local_y: "-y", local_z: "+z", color: "0ea5e9" }
+      - { id: cool_pump, part: modular_engine_fluid_pump,       pos: [0, 2, 3],   local_y: "-y", local_z: "+z", color: "0284c7" }
+      - { id: cool_man,  part: modular_engine_coolant_manifold, pos: [-1, 2, 2],  local_y: "-y", local_z: "+z", color: "0284c7" }
+      - { id: p_c1,      part: trans_angle,                     pos: [-1, 2, 3],  local_x: "-x", local_y: "-z", color: "38bdf8" }
+      - { id: p_c2,      part: trans_angle,                     pos: [-1, 2, 1],  local_x: "-z", local_y: "-x", color: "38bdf8" }
+      - { id: p_c3,      part: trans_angle,                     pos: [-2, 2, 1],  local_x: "-x", local_y: "+y", color: "38bdf8" }
+      - { id: p_c4,      part: trans_angle,                     pos: [-2, 2, -1], local_x: "-y", local_y: "+x", color: "38bdf8" }
+      - { id: p_c5,      part: trans_straight,                  pos: [-1, 2, -1], local_x: "+x", local_y: "+y", color: "38bdf8" }
+      - { id: p_c6,      part: trans_angle,                     pos: [0, 2, -1],  local_x: "+x", local_y: "+z", color: "38bdf8" }
+      - { id: p_c7,      part: trans_straight,                  pos: [0, 2, 0],   local_x: "+z", local_y: "+y", color: "38bdf8" }
+      - { id: p_c8,      part: trans_straight,                  pos: [0, 2, 1],   local_x: "+z", local_y: "+y", color: "38bdf8" }
+      - { id: p_c9,      part: trans_straight,                  pos: [0, 2, 2],   local_x: "+z", local_y: "+y", color: "38bdf8" }
+
+      # 5. Single Fuel Manifold (mounted on cyl_1 -Z at (-1,3,-1), Fuel port exits UP +Y cleanly!)
+      - { id: fuel_man, part: modular_engine_intake_manifold, pos: [-1, 3, -1], local_y: "-z", local_z: "+y", color: "d97706" }
+
+      # 6. Single Flush Exhaust Outlet (tucked cleanly in bottom layer Y=2 at (-1,2,0)->(-2,2,0))
+      - { id: exh_man_1, part: modular_engine_exhaust_manifold_corner, pos: [-1, 2, 0], local_y: "-y", local_z: "+x", color: "94a3b8" }
+      - { id: exh_out_1, part: fluid_port_end,                         pos: [-2, 2, 0], local_y: "-x", local_x: "+z", color: "cbd5e1" }
+
+      # =====================================================================
+      # DETACHABLE AUTOMOTIVE DYNO / TEST BENCH HARNESS (Outside Core!)
+      # =====================================================================
+
+      # Dyno Load Gearbox at (0,3,-2): OFF = 2:3 Peak Power (enum 3), ON = 1:1 Heavy Load (enum 1)
+      - id: gb_peak
+        part: modular_engine_gearbox_1x1
+        pos: [0, 3, -2]
+        local_x: "+x"
+        local_y: "-z"
+        local_z: "+y"
+        color: "64748b"
+        props:
+          gear_ratio_1: "3"
+          gear_ratio_2: "1"
+
+      # Medium Generator Load
+      - id: gen_med
+        part: generator_medium
+        pos: [0, 3, -4]
+        local_y: "-z"
+        local_x: "+x"
+        color: "475569"
+
+      # Detachable Fuel Tank at (3, 1, -1) + Simple Overhead Feed from fuel_man (-1,3,-1) (+Y port!)
+      - { id: p_fh1,     part: trans_angle,      pos: [-1, 4, -1], local_x: "+y", local_y: "+x", color: "b45309" }
+      - { id: p_fh2,     part: trans_straight,   pos: [0, 4, -1],  local_x: "+x", local_y: "+y", color: "b45309" }
+      - { id: p_fh3,     part: trans_straight,   pos: [1, 4, -1],  local_x: "+x", local_y: "+y", color: "b45309" }
+      - { id: p_fh4,     part: trans_straight,   pos: [2, 4, -1],  local_x: "+x", local_y: "+y", color: "b45309" }
+      - { id: p_fh5,     part: trans_angle,      pos: [3, 4, -1],  local_x: "+x", local_y: "-y", color: "b45309" }
+      - { id: p_fh6,     part: trans_straight,   pos: [3, 3, -1],  local_x: "+y", local_y: "-x", color: "b45309" }
+      - { id: p_fh7,     part: trans_straight,   pos: [3, 2, -1],  local_x: "+y", local_y: "-x", color: "b45309" }
+      - { id: p_fh8,     part: trans_angle,      pos: [3, 1, -1],  local_x: "-y", local_y: "+z", color: "b45309" }
+      - { id: fuel_tank, part: fluid_tank_small, pos: [3, 1, 0],   local_x: "+y", local_y: "+z", local_z: "+x", color: "92400e", props: { fluid_type: "1" } }
+
+      # Bench Battery
+      - { id: bat, part: battery_medium, pos: [-4, 1, -5], local_y: "+y", local_z: "+z", color: "16a34a" }
+
+      # Front Operator Console (Z=-6, Y=2): Ignition Key + Automotive Throttle Lever (0..1) + Gear + 5 Gauges
+      - id: run_btn
+        part: button_toggle
+        pos: [-5, 2, -6]
+        local_y: "+y"
+        local_z: "-z"
+        props: { custom_name: "IGNITION (Key ON/OFF)" }
+
+      - id: thr_lever
+        part: button_throttle_lever
+        pos: [-4, 2, -6]
+        local_x: "+x"
+        local_y: "+y"
+        local_z: "+z"
+        props:
+          custom_name: "THROTTLE (0=Idle .. 1=WOT)"
+          hold_duration: "1"
+          min_lever_value: { text: "0" }
+          max_lever_value: { text: "1", value: "1" }
+          starting_lever_value: { text: "0" }
+
+      - id: gear_1_1_btn
+        part: button_toggle
+        pos: [3, 2, -5]
+        local_y: "+y"
+        local_z: "-z"
+        props: { custom_name: "GEAR 1:1 (Default 2:3 Peak)" }
+
+      - id: disp_sw
+        part: digital_display
+        pos: [-1, 2, -6]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Medium Gen [SW]", decimal_point_pos: "3" }
+
+      - id: disp_rps
+        part: digital_display
+        pos: [1, 2, -6]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Engine RPS", decimal_point_pos: "3" }
+
+      - id: disp_afr
+        part: digital_display
+        pos: [3, 2, -6]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "AFR (Target ~13.7)", decimal_point_pos: "3" }
+
+      - id: disp_cl
+        part: digital_display
+        pos: [5, 2, -6]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Auto Clutch [0..1]", decimal_point_pos: "2" }
+
+      - id: disp_temp
+        part: digital_display
+        pos: [3, 2, -4]
+        local_y: "+y"
+        local_z: "+z"
+        props: { custom_name: "Cylinder Temp [C]", decimal_point_pos: "3" }
+
+      # External Telemetry Logger Tag + Calibration Dials (X=5 rail, bench only)
+      - id: log_tag
+        part: sign_na
+        pos: [5, 1, -4]
+        local_y: "+y"
+        local_z: "+z"
+        props: { custom_name: "SWVS_LOG:diesel_3cyl_micro_sc_flat2h:10" }
+      - { id: log_air_cmd,  part: dial, pos: [5, 1, -3], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:AIR_CMD" } }
+      - { id: log_fuel_cmd, part: dial, pos: [5, 1, -2], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:FUEL_CMD" } }
+      - { id: log_clutch,   part: dial, pos: [5, 1, -1], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:CLUTCH" } }
+      - { id: log_cyl_air,  part: dial, pos: [5, 1,  0], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:CYL_AIR" } }
+      - { id: log_cyl_fuel, part: dial, pos: [5, 1,  1], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:CYL_FUEL" } }
+      - { id: log_thr,      part: dial, pos: [5, 1,  2], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:THROTTLE" } }
+
+    microprocessors:
+      # =====================================================================
+      # ULTRA-COMPACT 2x4 (8-PIN) AUTOMOTIVE 60-ATM ECU — FLUSH ON RIGHT SIDE!
+      # Occupies X=1, Y=2..3, Z=-1..2 inside the 6W x 2H x 5L pancake box (pins face +X!)
+      # =====================================================================
+      - id: micro_ecu
+        name: "3Cyl MicroSC Car ECU (2x4)"
+        description: "Minimal 2x4 (8-pin) full-performance 60-atm car ECU: Ignition, 6-20 RPS Throttle Governor (Seat W/S or Lever), Progressive Anti-Stall Auto-Clutch, Hysteresis Auto-Starter, Thermal Derating & Zero-Oscillation 1-Fuel AFR."
+        pos: [1, 3, -1]
+        local_x: "-y"
+        local_y: "+x"
+        local_z: "+z"
+        width: 2
+        length: 4
+        ports:
+          - { name: cyl_comp,    dir: in,  type: composite, description: "Cylinder Composite (Air/Fuel/Temp)" }
+          - { name: rps_in,      dir: in,  type: number, channel: 10, description: "Crankshaft RPS" }
+          - { name: thr_in,      dir: in,  type: number, channel: 11, description: "Car Throttle 0..1 (Seat W/S or Lever)" }
+          - { name: ign_in,      dir: in,  type: bool,   channel: 1,  description: "Ignition Key ON/OFF" }
+          - { name: air_out,     dir: out, type: number, channel: 1,  description: "Air Manifold Throttle" }
+          - { name: fuel_out,    dir: out, type: number, channel: 2,  description: "Fuel Manifold Throttle" }
+          - { name: clutch_out,  dir: out, type: number, channel: 3,  description: "Progressive Anti-Stall Clutch" }
+          - { name: starter_out, dir: out, type: bool,   channel: 1,  description: "Auto-Starter" }
+        lua: |
+          local trim, air_s, cl_s, rps_i = 1.0, 0.0, 0.0, 0.0
+          local afr_f, prev_afr, rps_f, prev_rps = 13.7, 13.7, 0.0, 0.0
+          local cranking = false
+          local function cl(x, a, b) return x < a and a or (x > b and b or x) end
+          local function rl(v, t, s) return t > v + s and v + s or (t < v - s and v - s or t) end
+          function onTick()
+            local ign = input.getBool(1)
+            local air_v = input.getNumber(1)
+            local fuel_v = input.getNumber(2)
+            local temp_c = input.getNumber(3)
+            local rps = input.getNumber(10)
+            local thr = cl(input.getNumber(11), 0.0, 1.0)
+            prev_rps = rps_f
+            rps_f = rps_f + (rps - rps_f) * 0.25
+            local drps = rps_f - prev_rps
+            local target_afr = 13.6 + cl(0.004 * temp_c, 0.0, 0.4)
+            local raw_afr = 0.0
+            if fuel_v > 1e-6 and air_v > 1e-6 then
+              raw_afr = cl((air_v * 1000.0) / (fuel_v * 1000.0), 3.0, 40.0)
+              afr_f = afr_f + (raw_afr - afr_f) * 0.22
+            end
+            if not ign then
+              trim, air_s, cl_s, rps_i, cranking = 1.0, 0.0, 0.0, 0.0, false
+              afr_f, prev_afr = target_afr, target_afr
+              output.setNumber(1, 0.0)
+              output.setNumber(2, 0.0)
+              output.setNumber(3, 0.0)
+              output.setBool(1, false)
+              return
+            end
+            if rps < 2.2 then cranking = true elseif rps > 3.2 then cranking = false end
+            local tmp_lim = cl((108.0 - temp_c) * 0.10, 0.20, 1.0)
+            local air_tgt
+            if cranking then
+              air_tgt = 0.18
+              rps_i = 0.0
+            else
+              local idle = (thr <= 0.02)
+              local tgt_rps = 6.0 + thr * 14.0
+              local rerr = tgt_rps - rps_f
+              local ff = idle and 0.022 or (0.04 + thr * 0.96)
+              local kp = idle and 0.022 or 0.14
+              local kd = idle and 0.28 or 0.12
+              local ki = idle and 0.0012 or 0.004
+              local imax = idle and 0.08 or 0.45
+              if math.abs(rerr) < 2.5 then
+                rps_i = cl(rps_i + rerr * ki, -imax, imax)
+              elseif idle then
+                rps_i = rps_i * 0.92
+              end
+              local amin = (idle and rps_f < 6.8) and 0.008 or 0.0
+              air_tgt = cl(ff + rerr * kp - drps * kd + rps_i, amin, tmp_lim)
+              if thr >= 0.98 and rps_f < 19.2 then air_tgt = tmp_lim end
+            end
+            air_s = rl(air_s, air_tgt, 0.035)
+            if cranking then
+              trim = trim + (1.0 - trim) * 0.05
+              prev_afr = afr_f
+            elseif air_s > 0.012 and raw_afr > 3.5 and raw_afr < 35.0 then
+              local err = afr_f - target_afr
+              local dafr = afr_f - prev_afr
+              prev_afr = afr_f
+              if math.abs(err) > 0.03 or math.abs(dafr) > 0.02 then
+                local corr = cl(((err + dafr * 2.5) / target_afr) * 0.030, -0.015, 0.015)
+                trim = cl(trim * (1.0 + corr), 0.45, 1.65)
+              end
+            end
+            local fuel_cmd = (air_s > 0.001) and cl(air_s * 0.85 * trim, 0.001, 1.0) or 0.0
+            local cl_tgt = 0.0
+            if (not cranking) and thr > 0.02 then
+              local rps_cl = cl((rps_f - 4.8) / 3.2, 0.0, 1.0)
+              local thr_cl = cl((thr - 0.02) / 0.18, 0.0, 1.0)
+              local base_cl = rps_cl * thr_cl
+              cl_tgt = (base_cl > 0.0) and (base_cl ^ 0.55) or 0.0
+            end
+            cl_s = cl_s + (cl_tgt - cl_s) * 0.12
+            output.setNumber(1, air_s)
+            output.setNumber(2, fuel_cmd)
+            output.setNumber(3, cl(cl_s, 0.0, 1.0))
+            output.setBool(1, cranking)
+          end
+
+      # Detachable Bench-Only Telemetry Monitor (NOT part of engine core!)
+      - id: bench_mon_mc
+        name: "Bench Gauge Telemetry Reader"
+        pos: [1, 1, -4]
+        local_x: "+x"
+        local_z: "+z"
+        width: 2
+        length: 3
+        ports:
+          - { name: cyl_in,   dir: in,  type: composite }
+          - { name: afr_out,  dir: out, type: number, channel: 1 }
+          - { name: temp_out, dir: out, type: number, channel: 2 }
+          - { name: air_out,  dir: out, type: number, channel: 3 }
+          - { name: fuel_out, dir: out, type: number, channel: 4 }
+        lua: |
+          local afr_f = 0.0
+          function onTick()
+            local a = input.getNumber(1)
+            local f = input.getNumber(2)
+            local t = input.getNumber(3)
+            if f > 1e-6 and a > 1e-6 then
+              local r = (a * 1000.0) / (f * 1000.0)
+              if r > 3.0 and r < 40.0 then
+                afr_f = (afr_f < 1.0) and r or (afr_f + (r - afr_f) * 0.25)
+              end
+            else
+              afr_f = 0.0
+            end
+            output.setNumber(1, afr_f)
+            output.setNumber(2, t)
+            output.setNumber(3, a)
+            output.setNumber(4, f)
+          end
+
+wires:
+  electric:
+    - [bat, gen_med, starter, sc_pump_lg, rad, gb_peak, run_btn, thr_lever, gear_1_1_btn, disp_sw, disp_rps, disp_afr, disp_cl, disp_temp, log_air_cmd, log_fuel_cmd, log_clutch, log_cyl_air, log_cyl_fuel, log_thr]
+
+  links:
+    # === Pre-wired internal links inside the 6W x 2H x 5L pancake drop-in powerpack ===
+    - { from: cyl_1.composite_data,   to: micro_ecu.cyl_comp }
+    - { from: crank_1.rps,            to: micro_ecu.rps_in }
+    - { from: crank_1.rps,            to: cool_pump.clutch_pressure }
+    - { from: micro_ecu.air_out,      to: air_man.throttle }
+    - { from: micro_ecu.fuel_out,     to: fuel_man.throttle }
+    - { from: micro_ecu.clutch_out,   to: clutch.clutch_pressure }
+    - { from: micro_ecu.starter_out,  to: starter.starter }
+
+    # === Only 2 car driver signals to wire when transplanting (Ignition + Throttle!) ===
+    - { from: run_btn.toggled,        to: micro_ecu.ign_in }
+    - { from: run_btn.toggled,        to: sc_pump_lg.on_off }
+    - { from: run_btn.toggled,        to: rad.fan_on_off }
+    - { from: thr_lever.throttle,     to: micro_ecu.thr_in }
+
+    # === Detachable dyno bench gauges & logger ===
+    - { from: gear_1_1_btn.toggled,   to: gb_peak.gear_switch }
+    - { from: cyl_1.composite_data,   to: bench_mon_mc.cyl_in }
+    - { from: run_btn.toggled,        to: disp_sw.backlight }
+    - { from: run_btn.toggled,        to: disp_rps.backlight }
+    - { from: run_btn.toggled,        to: disp_afr.backlight }
+    - { from: run_btn.toggled,        to: disp_cl.backlight }
+    - { from: run_btn.toggled,        to: disp_temp.backlight }
+    - { from: gen_med.output,         to: disp_sw.value_to_display }
+    - { from: crank_1.rps,            to: disp_rps.value_to_display }
+    - { from: bench_mon_mc.afr_out,   to: disp_afr.value_to_display }
+    - { from: micro_ecu.clutch_out,   to: disp_cl.value_to_display }
+    - { from: bench_mon_mc.temp_out,  to: disp_temp.value_to_display }
+
+    - { from: micro_ecu.air_out,      to: log_air_cmd.value_to_display }
+    - { from: micro_ecu.fuel_out,     to: log_fuel_cmd.value_to_display }
+    - { from: micro_ecu.clutch_out,   to: log_clutch.value_to_display }
+    - { from: bench_mon_mc.air_out,   to: log_cyl_air.value_to_display }
+    - { from: bench_mon_mc.fuel_out,  to: log_cyl_fuel.value_to_display }
+    - { from: thr_lever.throttle,     to: log_thr.value_to_display }

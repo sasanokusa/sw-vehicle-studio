@@ -1,0 +1,76 @@
+swvs_version: "1.0"
+name: "SWVS Cal Rocket Mk1"
+description: "Symmetric straight-flight solid rocket calibration benchmark (unguided ballast-balanced 1x1 stack + battery + physics sensor + SWVS_LOG 30Hz telemetry tag) for Stormworks HTTP physics verification."
+editor_offset_y: 0.25
+
+bodies:
+  - id: main
+    unique_id: 1
+    parts:
+      # Exhaust faces -Z, thrust pushes straight +Z
+      - id: nozzle
+        part: solid_rocket_nozzle_small
+        pos: [0, 0, -1]
+        local_y: "-z"
+        local_x: "+x"
+        props:
+          burn_rate: "0.6"
+          fuel_factor: "1.0"
+      - id: fins
+        part: solid_rocket_small_fins
+        pos: [0, 0, 0]
+        local_y: "+z"
+        local_x: "+x"
+        props:
+          fin_factor: "1.0"
+      - id: fuel1
+        part: solid_rocket_small
+        pos: [0, 0, 1]
+        local_y: "+z"
+        local_x: "+x"
+      - id: fuel2
+        part: solid_rocket_small
+        pos: [0, 0, 2]
+        local_y: "+z"
+        local_x: "+x"
+      # Inline axisymmetric battery (occupies (0,0,3)..(0,0,4)) powering physics_sensor & launch button
+      - id: bat
+        part: battery_small
+        pos: [0, 0, 3]
+        local_x: "-z"
+        local_y: "+y"
+        local_z: "+x"
+      # External telemetry logger auto-discovery tag (30 Hz flight recording!)
+      - id: log_tag
+        part: sign_na
+        pos: [0, 0, 5]
+        local_x: "+x"
+        local_y: "+y"
+        local_z: "+z"
+        props:
+          custom_name: "SWVS_LOG:cal_rocket:30"
+      - id: phys
+        part: physics_sensor
+        pos: [0, 0, 6]
+        local_y: "+y"
+        local_z: "+z"
+      # Nose warhead shifts CoM cleanly ahead of CoP & tail fins for rock-solid ballistic stability
+      - id: nose_wh
+        part: warhead_small
+        pos: [0, 0, 7]
+        local_y: "+z"
+        local_x: "+x"
+      # Centerline fire button (X=0 symmetric! Click in-game or type `?swfire` in chat)
+      - id: fire_btn
+        part: button_push
+        pos: [0, 1, 6]
+        local_y: "+y"
+        local_z: "+z"
+        props:
+          custom_name: "FIRE"
+
+wires:
+  electric:
+    - [bat, phys, fins, fire_btn]
+  links:
+    - { from: fire_btn.pressed, to: nozzle.trigger }

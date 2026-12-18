@@ -1,0 +1,409 @@
+swvs_version: "1.0"
+name: "SWVS Rover Mk1 (4WD)"
+description: "Complete 4WD modular-engine rover built 100% from scratch in SWVS YAML with Inline-2 1x1 modular engine, closed pumped radiator loop, full-time 4WD drivetrain, proper upright wheel suspension axes, forward-aimed spotlights, and Lua AFR/idle ECU."
+editor_offset_y: 0.5
+
+structures:
+  # Main structural floor pan (Y=0) with clean H-channel cutouts for full-time 4WD axles & driveshaft
+  - kind: box
+    part: 01_block
+    from: [-2, 0, -5]
+    to: [2, 0, 5]
+    color: "334155"
+    exclude_boxes:
+      - [[-2, 0, -3], [2, 0, -3]]   # Rear 4WD axle
+      - [[-2, 0, 3], [2, 0, 3]]     # Front 4WD axle
+      - [[0, 0, -2], [0, 0, 2]]     # Center 4WD transfer driveshaft
+
+  # Left & right side sills / fenders (Y=1)
+  - kind: line
+    part: 01_block
+    from: [-2, 1, -4]
+    to: [-2, 1, 4]
+    color: "1e40af"
+  - kind: line
+    part: 01_block
+    from: [2, 1, -4]
+    to: [2, 1, 4]
+    color: "1e40af"
+    exclude: [[2, 1, -3], [2, 1, -2]]  # Battery bay slot
+
+  # Front bumper corners (Y=1, Z=5) — flat top mount pads for forward-facing headlights
+  - kind: points
+    part: 01_block
+    color: "1e293b"
+    points:
+      - [-2, 1, 5]
+      - [2, 1, 5]
+
+  # Hood side walls (Y=2, Z=1..4)
+  - kind: line
+    part: 01_block
+    from: [-2, 2, 1]
+    to: [-2, 2, 4]
+    color: "2563eb"
+  - kind: line
+    part: 01_block
+    from: [2, 2, 1]
+    to: [2, 2, 4]
+    color: "2563eb"
+
+  # Hood cowl & side-sloped fender wedges (Y=3; Stormworks 02_wedge has +Z vertical wall, -Z/+Y slope)
+  - kind: points
+    part: 01_block
+    color: "2563eb"
+    points:
+      - [-1, 3, 2]
+      - [0, 3, 2]
+      - [1, 3, 2]
+      - [1, 3, 3]
+  - kind: line
+    part: 02_wedge
+    from: [-2, 3, 2]
+    to: [-2, 3, 4]
+    local_y: "+y"
+    local_z: "+x"
+    color: "2563eb"
+  - kind: line
+    part: 02_wedge
+    from: [2, 3, 2]
+    to: [2, 3, 4]
+    local_y: "+y"
+    local_z: "-x"
+    color: "2563eb"
+
+  # Rollbar hoop cleanly behind driver seat (Z=-5, above ECU)
+  - kind: line
+    part: 01_block
+    from: [-2, 3, -5]
+    to: [-2, 6, -5]
+    color: "0f172a"
+  - kind: line
+    part: 01_block
+    from: [2, 3, -5]
+    to: [2, 6, -5]
+    color: "0f172a"
+  - kind: line
+    part: 01_block
+    from: [-1, 6, -5]
+    to: [1, 6, -5]
+    color: "0f172a"
+
+  # --- Full-Time 4WD H-Drivetrain RPS Pipes (Y=0) ---
+  # Rear axle (Z=-3)
+  - kind: line
+    part: trans_straight
+    from: [-2, 0, -3]
+    to: [-1, 0, -3]
+    auto_orient: true
+    id_prefix: rear_axle_l
+  - kind: line
+    part: trans_straight
+    from: [1, 0, -3]
+    to: [2, 0, -3]
+    auto_orient: true
+    id_prefix: rear_axle_r
+
+  # Front axle (Z=+3)
+  - kind: line
+    part: trans_straight
+    from: [-2, 0, 3]
+    to: [-1, 0, 3]
+    auto_orient: true
+    id_prefix: front_axle_l
+  - kind: line
+    part: trans_straight
+    from: [1, 0, 3]
+    to: [2, 0, 3]
+    auto_orient: true
+    id_prefix: front_axle_r
+
+  # Center driveshafts (rear half Z=-2..-1, front half Z=+1..+2)
+  - kind: line
+    part: trans_straight
+    from: [0, 0, -2]
+    to: [0, 0, -1]
+    auto_orient: true
+    id_prefix: shaft_rear
+  - kind: line
+    part: trans_straight
+    from: [0, 0, 1]
+    to: [0, 0, 2]
+    auto_orient: true
+    id_prefix: shaft_front
+
+parts:
+  # --- Wheels (4x wheel_advanced_3: local_y = axle outward, local_z = +Y suspension/steering UP!) ---
+  - id: wheel_rear
+    part: wheel_advanced_3
+    pos: [-3, 0, -3]
+    local_y: "-x"
+    local_z: "+y"
+    mirror_x: true
+  - id: wheel_front
+    part: wheel_advanced_3
+    pos: [-3, 0, 3]
+    local_y: "-x"
+    local_z: "+y"
+    mirror_x: true
+
+  # --- 4WD Transfer Case & Front/Rear Differential T-Junctions ---
+  - id: axle_rear_t
+    part: trans_t
+    pos: [0, 0, -3]
+    local_x: "-z"
+    local_y: "+x"
+  - id: axle_front_t
+    part: trans_t
+    pos: [0, 0, 3]
+    local_x: "+z"
+    local_y: "+x"
+  - id: transfer_t
+    part: trans_t
+    pos: [0, 0, 0]
+    local_x: "-y"
+    local_y: "+z"
+  - id: ds_bend_top
+    part: trans_angle
+    pos: [0, 1, 0]
+    local_x: "-z"
+    local_y: "-y"
+
+  # --- 1x1 Inline-2 Modular Engine Core (crankshaft axis along +Z at X=0, Y=1) ---
+  - id: clutch
+    part: modular_engine_clutch
+    pos: [0, 1, 1]
+    local_y: "-z"
+    local_x: "+x"
+  - id: crank_1
+    part: modular_engine_crankshaft
+    pos: [0, 1, 2]
+    local_y: "+z"
+    local_x: "+x"
+  - id: crank_2
+    part: modular_engine_crankshaft
+    pos: [0, 1, 3]
+    local_y: "+z"
+    local_x: "+x"
+  - id: drive_belt
+    part: modular_engine_drive_belt
+    pos: [0, 1, 4]
+    local_y: "+z"
+    local_x: "+x"
+
+  # --- 2 Cylinders directly coupled on top of crankshafts (share manifold face along Z) ---
+  - id: cyl_1
+    part: modular_engine_cylinder_straight
+    pos: [0, 2, 2]
+    local_y: "+y"
+    local_z: "+z"
+  - id: cyl_2
+    part: modular_engine_cylinder_straight
+    pos: [0, 2, 3]
+    local_y: "+y"
+    local_z: "+z"
+
+  # --- Belt Accessories on drive_belt (all local_z parallel to crankshaft +Z!) ---
+  - id: starter
+    part: modular_engine_starter
+    pos: [0, 2, 4]
+    local_y: "+y"
+    local_z: "+z"
+  - id: alternator
+    part: modular_engine_alternator
+    pos: [1, 1, 4]
+    local_y: "+x"
+    local_z: "+z"
+  - id: coolant_pump
+    part: modular_engine_fluid_pump
+    pos: [-1, 1, 4]
+    local_y: "-x"
+    local_z: "+z"
+
+  # --- Air, Fuel, Exhaust Manifolds ---
+  - id: air_man
+    part: modular_engine_air_manifold
+    pos: [1, 2, 3]
+    local_y: "+x"
+    local_z: "+z"
+  - id: air_filter
+    part: air_filter
+    pos: [1, 2, 4]
+    local_y: "+z"
+    local_x: "+x"
+
+  - id: fuel_man
+    part: modular_engine_intake_manifold
+    pos: [1, 2, 2]
+    local_y: "+x"
+    local_z: "-z"
+  - id: fuel_pipe
+    part: trans_angle
+    pos: [1, 2, 1]
+    local_x: "-z"
+    local_y: "-y"
+  - id: fuel_tank
+    part: fluid_tank_small
+    pos: [1, 1, 1]
+    local_y: "+y"
+    local_z: "+z"
+
+  - id: exhaust_man
+    part: modular_engine_exhaust_manifold_corner
+    pos: [-1, 2, 2]
+    local_y: "-x"
+    local_z: "+z"
+  - id: exhaust_pipe
+    part: trans_angle
+    pos: [-1, 2, 1]
+    local_x: "-z"
+    local_y: "+y"
+  - id: exhaust_out
+    part: fluid_exhaust
+    pos: [-1, 3, 1]
+    local_y: "+y"
+    local_z: "+z"
+
+  # --- Closed Pumped Radiator Cooling Loop (strictly Y=1..3, completely clear of Y=0 4WD axle) ---
+  - id: coolant_man
+    part: modular_engine_coolant_manifold
+    pos: [-1, 2, 3]
+    local_y: "-x"
+    local_z: "+y"
+  # Supply branch: coolant_man(-Y) -> (-1,1,3) -> coolant_pump(-1,1,4) -> (-1,2,4) -> (-1,3,4) -> radiator Fluid A(-1,3,5)
+  - id: cool_bot_elbow
+    part: trans_angle
+    pos: [-1, 1, 3]
+    local_x: "-z"
+    local_y: "+y"
+  - id: cool_riser
+    part: trans_straight
+    pos: [-1, 2, 4]
+    local_x: "+y"
+    local_y: "+z"
+  - id: cool_top_l
+    part: trans_angle
+    pos: [-1, 3, 4]
+    local_x: "-z"
+    local_y: "-y"
+  # Front Grille Electric Radiator (ports at (-1,3,5) and (+1,3,5) facing -Z, fan facing +Z forward)
+  - id: radiator
+    part: fluid_radiator_electric
+    pos: [0, 2, 5]
+    local_x: "-y"
+    local_y: "-z"
+  # Return branch: radiator Fluid B(+1,3,5) -> (+1,3,4) -> (0,3,4) -> (0,3,3) -> (-1,3,3) -> coolant_man(+Y)
+  - id: cool_ret_1
+    part: trans_angle
+    pos: [1, 3, 4]
+    local_x: "-z"
+    local_y: "-x"
+  - id: cool_ret_2
+    part: trans_angle
+    pos: [0, 3, 4]
+    local_x: "+z"
+    local_y: "+x"
+  - id: cool_ret_3
+    part: trans_angle
+    pos: [0, 3, 3]
+    local_x: "-z"
+    local_y: "-x"
+  - id: cool_ret_4
+    part: trans_angle
+    pos: [-1, 3, 3]
+    local_x: "-x"
+    local_y: "-y"
+
+  # --- Cockpit, Battery & Forward-Aimed Pedestal Headlights ---
+  - id: seat
+    part: seat_racing
+    pos: [0, 1, -3]
+    local_y: "+y"
+    local_z: "+z"
+  - id: battery
+    part: battery_small
+    pos: [2, 1, -2]
+    local_x: "+z"
+    local_y: "+y"
+  # searchlight_small_2: mount base = local -Y (bolted onto bumper Y=1), beam forward = local +X (+Z forward!)
+  - id: headlight
+    part: searchlight_small_2
+    pos: [-2, 2, 5]
+    local_y: "+y"
+    local_x: "+z"
+    mirror_x: true
+
+microprocessors:
+  # 5x2 vertical ECU mounted on rear transom (X=-2..2, Y=1..2, Z=-5)
+  - id: ecu
+    name: "4WD Modular Engine ECU"
+    description: "Stoichiometric AFR, idle control, auto-starter, clutch & steering controller."
+    pos: [-2, 1, -5]
+    local_x: "+x"
+    local_z: "+y"
+    width: 5
+    length: 2
+    ports:
+      - { name: ws,      dir: in,  type: number, channel: 1 }
+      - { name: ad,      dir: in,  type: number, channel: 2 }
+      - { name: rps,     dir: in,  type: number, channel: 3 }
+      - { name: active,  dir: in,  type: bool,   channel: 1 }
+      - { name: air,     dir: out, type: number, channel: 1 }
+      - { name: fuel,    dir: out, type: number, channel: 2 }
+      - { name: clutch,  dir: out, type: number, channel: 3 }
+      - { name: steer,   dir: out, type: number, channel: 4 }
+      - { name: starter, dir: out, type: bool,   channel: 1 }
+      - { name: fan,     dir: out, type: bool,   channel: 2 }
+    lua: |
+      function onTick()
+        local ws = input.getNumber(1)
+        local ad = input.getNumber(2)
+        local rps = input.getNumber(3)
+        local on = input.getBool(1)
+
+        local starter = on and (rps < 3.0)
+        local idle = on and math.max(0, (6.0 - rps) * 0.08) or 0
+        local air = on and math.min(1, math.max(idle, math.abs(ws))) or 0
+        local fuel = air * 0.5
+        local cl = (on and math.abs(ws) > 0.05) and math.min(1, math.max(0, (rps - 4.0) / 8.0)) or 0
+
+        output.setNumber(1, air)
+        output.setNumber(2, fuel)
+        output.setNumber(3, cl)
+        output.setNumber(4, ad * 0.6)
+        output.setBool(1, starter)
+        output.setBool(2, on)
+      end
+
+wires:
+  electric:
+    - battery
+    - starter
+    - alternator
+    - radiator
+    - headlight
+    - headlight_mirror
+
+  links:
+    # Driver Seat -> ECU
+    - { from: seat.axis_2,    to: ecu.ws }
+    - { from: seat.axis_1,    to: ecu.ad }
+    - { from: seat.occupied,  to: ecu.active }
+    - { from: crank_1.rps,    to: ecu.rps }
+
+    # ECU -> Modular Engine & Drivetrain
+    - { from: ecu.air,        to: air_man.throttle }
+    - { from: ecu.fuel,       to: fuel_man.throttle }
+    - { from: ecu.clutch,     to: clutch.clutch_pressure }
+    - { from: ecu.starter,    to: starter.starter }
+    - { from: ecu.fan,        to: radiator.fan_on_off }
+
+    # Belt alternator & coolant pump engagement
+    - { from: ecu.air,        to: coolant_pump.clutch_pressure }
+    - { from: ecu.air,        to: alternator.clutch_pressure }
+
+    # Steering & Forward Headlights
+    - { from: ecu.steer,      to: wheel_front.steering }
+    - { from: ecu.steer,      to: wheel_front_mirror.steering }
+    - { from: seat.hotkey_1,  to: headlight.light_switch }
+    - { from: seat.hotkey_1,  to: headlight_mirror.light_switch }

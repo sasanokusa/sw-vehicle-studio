@@ -1,0 +1,241 @@
+swvs_version: "1.0"
+name: "SWVS Jet GenBench"
+description: "Zero-thrust Jet Turboshaft (Intake -> Compressor -> Combustion -> Medium Turbine, NO exhaust nozzle) directly driving a Medium Generator (1:1) with 60Hz PID RPS governor (20 RPS / 40 RPS)."
+editor_offset_y: 0.25
+
+bodies:
+  - id: main
+    unique_id: 1
+    structures:
+      # Heavy base skid plate (10x1x14, X=-5..4, Z=-7..6, Y=0)
+      - kind: box
+        part: 01_block_weight
+        from: [-5, 0, -7]
+        to: [4, 0, 6]
+        color: "334155"
+
+      # Front instrument console wall at Z=-7 (Y=1)
+      - kind: box
+        part: 01_block
+        from: [-4, 1, -7]
+        to: [4, 1, -7]
+        color: "1e293b"
+
+      # Support pedestal for Temp display
+      - kind: points
+        part: 01_block
+        color: "1e293b"
+        points:
+          - [3, 1, -6]
+          - [3, 1, -5]
+
+    parts:
+      # =====================================================================
+      # 1. ZERO-THRUST JET TURBOSHAFT CORE (X=0, Y=2, Front +Z -> Rear -Z)
+      #    NO exhaust nozzle -> 0 N thrust, pure shaft power!
+      # =====================================================================
+      - id: jet_intake
+        part: jet_engine_intake_small
+        pos: [0, 2, 6]
+        local_y: "+z"
+        local_x: "+x"
+
+      - id: jet_comp
+        part: jet_engine_compressor
+        pos: [0, 2, 3]
+        local_y: "-z"
+        local_x: "+x"
+
+      # Rotated so Fuel port (-local_z) faces +X at (1, 2, -1) toward Jet Fuel tank
+      - id: jet_comb
+        part: jet_engine_combustion_chamber
+        pos: [0, 2, -1]
+        local_x: "+y"
+        local_y: "-z"
+        local_z: "-x"
+
+      # Medium Turbine rotated so RPS shaft (-local_z) faces -X at (-1, 2, -3) directly into Medium Generator!
+      - id: jet_turb
+        part: jet_engine_turbine_medium
+        pos: [0, 2, -4]
+        local_x: "-y"
+        local_y: "-z"
+        local_z: "+x"
+
+      # Medium Generator directly coupled 1:1 to jet_turb RPS port at (-2, 2, -3) facing +X!
+      - id: gen_med
+        part: generator_medium
+        pos: [-3, 2, -3]
+        local_x: "-z"
+        local_y: "-x"
+        local_z: "+y"
+
+      # =====================================================================
+      # 2. JET FUEL TANK (fluid_type="2" = Jet Fuel!) -> Combustion Chamber
+      # =====================================================================
+      - id: jet_tank
+        part: fluid_tank_medium
+        pos: [3, 2, -1]
+        local_y: "+y"
+        local_z: "+z"
+        props:
+          fluid_type: "2"
+
+      - id: pf_1
+        part: trans_angle
+        pos: [3, 3, -1]
+        local_x: "+x"
+        local_y: "-y"
+        local_z: "-z"
+      - id: pf_2
+        part: trans_angle
+        pos: [2, 3, -1]
+        local_x: "-x"
+        local_y: "-y"
+        local_z: "+z"
+      - id: pf_3
+        part: trans_angle
+        pos: [2, 2, -1]
+        local_x: "+x"
+        local_y: "+y"
+        local_z: "+z"
+
+      # =====================================================================
+      # 3. BATTERY & OPERATOR CONSOLE (SW / RPS / Throttle / Core Temp)
+      # =====================================================================
+      - id: bat
+        part: battery_medium
+        pos: [-3, 1, 2]
+        local_y: "+y"
+        local_z: "+z"
+
+      - id: run_btn
+        part: button_toggle
+        pos: [-4, 2, -7]
+        local_y: "+y"
+        local_z: "-z"
+        props: { custom_name: "JET START / RUN (20 RPS)" }
+
+      - id: high_btn
+        part: button_toggle
+        pos: [4, 2, -7]
+        local_y: "+y"
+        local_z: "-z"
+        props: { custom_name: "HIGH SPEED (40 RPS)" }
+
+      - id: disp_sw
+        part: digital_display
+        pos: [-2, 2, -7]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Medium Gen [SW]", decimal_point_pos: "3" }
+
+      - id: disp_rps
+        part: digital_display
+        pos: [0, 2, -7]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Jet Turbine RPS", decimal_point_pos: "3" }
+
+      - id: disp_th
+        part: digital_display
+        pos: [2, 2, -7]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Jet Throttle [%]", decimal_point_pos: "3" }
+
+      - id: disp_temp
+        part: digital_display
+        pos: [3, 2, -6]
+        local_y: "+y"
+        local_z: "+z"
+        props: { custom_name: "Jet Core Temp [C]", decimal_point_pos: "3" }
+
+      # External Telemetry Logger Tag + Internal Calibration Dials (X=4 rail, 10 Hz auto-logged!)
+      - id: log_tag
+        part: sign_na
+        pos: [4, 1, 2]
+        local_y: "+y"
+        local_z: "+z"
+        props: { custom_name: "SWVS_LOG:jet_gen_bench:10" }
+      - { id: log_jet_press, part: dial, pos: [4, 1, 3], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:JET_PRESS" } }
+      - { id: log_fuel_l,    part: dial, pos: [4, 1, 4], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:FUEL_L" } }
+      - { id: log_bat,       part: dial, pos: [4, 1, 5], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:BAT" } }
+
+    microprocessors:
+      # Safe Closed-Loop Jet RPS Governor (prevents >200 RPS explosion, locks 20 or 40 RPS!)
+      - id: jet_ecu
+        name: "Jet Turboshaft PID ECU"
+        description: "Auto-ignites compressor and holds safe closed-loop 20 RPS or 40 RPS on Medium Generator."
+        pos: [-4, 1, 4]
+        local_x: "+x"
+        local_z: "+z"
+        width: 3
+        length: 2
+        ports:
+          - { name: run_in,   dir: in,  type: bool,   channel: 1 }
+          - { name: high_in,  dir: in,  type: bool,   channel: 2 }
+          - { name: rps_in,   dir: in,  type: number, channel: 1 }
+          - { name: comp_out, dir: out, type: bool,   channel: 1 }
+          - { name: th_out,   dir: out, type: number, channel: 1 }
+          - { name: th_pct,   dir: out, type: number, channel: 2 }
+        lua: |
+          -- Safe Jet Turboshaft RPS Governor (60 Hz Damped PID: 20 RPS / 40 RPS, zero hunt!)
+          local integ, prev_rps, drps_f = 0.0, 0.0, 0.0
+          local function clamp(x, a, b) return x < a and a or (x > b and b or x) end
+          function onTick()
+            local run = input.getBool(1)
+            local high = input.getBool(2)
+            local rps = input.getNumber(1)
+            local drps = (rps - prev_rps) * 60.0
+            prev_rps = rps
+            drps_f = drps_f * 0.85 + drps * 0.15
+            if not run then
+              integ = 0.0
+              output.setBool(1, false)
+              output.setNumber(1, 0.0)
+              output.setNumber(2, 0.0)
+              return
+            end
+            local tgt = high and 40.0 or 20.0
+            local comp = (rps < 1.5)
+            local err = tgt - rps
+            if rps > 2.0 then
+              integ = clamp(integ + err * 0.0008, 0.05, 0.92)
+            else
+              integ = 0.45
+            end
+            local th = clamp(integ + err * 0.035 - drps_f * 0.08, 0.0, 0.95)
+            if comp and th < 0.30 then th = 0.30 end
+            output.setBool(1, comp)
+            output.setNumber(1, th)
+            output.setNumber(2, th * 100.0)
+          end
+
+wires:
+  electric:
+    - [bat, gen_med, jet_comp, jet_turb, run_btn, high_btn, disp_sw, disp_rps, disp_th, disp_temp, log_jet_press, log_fuel_l, log_bat]
+
+  links:
+    - { from: run_btn.toggled,     to: jet_ecu.run_in }
+    - { from: high_btn.toggled,    to: jet_ecu.high_in }
+    - { from: jet_turb.rps,        to: jet_ecu.rps_in }
+    - { from: jet_ecu.comp_out,    to: jet_comp.compressor }
+    - { from: jet_ecu.th_out,      to: jet_comb.throttle }
+
+    - { from: run_btn.toggled,     to: disp_sw.backlight }
+    - { from: run_btn.toggled,     to: disp_rps.backlight }
+    - { from: run_btn.toggled,     to: disp_th.backlight }
+    - { from: run_btn.toggled,     to: disp_temp.backlight }
+
+    - { from: gen_med.output,      to: disp_sw.value_to_display }
+    - { from: jet_turb.rps,        to: disp_rps.value_to_display }
+    - { from: jet_ecu.th_pct,      to: disp_th.value_to_display }
+    - { from: jet_comb.temperature,to: disp_temp.value_to_display }
+
+    - { from: jet_comp.air_pressure, to: log_jet_press.value_to_display }
+    - { from: jet_tank.tank_content, to: log_fuel_l.value_to_display }
+    - { from: bat.charge,            to: log_bat.value_to_display }

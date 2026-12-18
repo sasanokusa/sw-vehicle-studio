@@ -1,0 +1,142 @@
+swvs_version: "1.0"
+name: "Broken Multiblock Diagnostic Demo"
+description: "Deliberately faulty test bench demonstrating multiblock validation errors and warnings across modular engines, jet engines, piping, pivots, weapons, and electrical wiring."
+
+structures:
+  # Base test-bench platform
+  - kind: box
+    part: 01_block
+    from: [-4, 0, -4]
+    to: [4, 0, 5]
+    color: "334155"
+
+parts:
+  # =========================================================================
+  # 1. BROKEN MODULAR ENGINE (Left side X=-2):
+  #    - Starter rotated 90 deg wrong -> COUPLING_ALIGNMENT_MISMATCH + BELT_ACCESSORY_DISCONNECTED
+  #    - cyl_isolated is separated from cyl_main -> MOD_ENG_CYLINDER_MISSING_MANIFOLD
+  #    - fuel_man has NO fuel tank piped -> MOD_ENG_NO_FUEL_SUPPLY
+  #    - exhaust_man has NO exhaust outlet -> MOD_ENG_NO_EXHAUST_OUTLET
+  #    - air_man port blocked by solid block -> PORT_BLOCKED + MOD_ENG_NO_AIR_SUPPLY
+  # =========================================================================
+  - id: mod_crank_1
+    part: modular_engine_crankshaft
+    pos: [-2, 1, 0]
+    local_y: "+z"
+    local_x: "+x"
+  - id: mod_crank_2
+    part: modular_engine_crankshaft
+    pos: [-2, 1, 1]
+    local_y: "+z"
+    local_x: "+x"
+  - id: mod_crank_3
+    part: modular_engine_crankshaft
+    pos: [-2, 1, 2]
+    local_y: "+z"
+    local_x: "+x"
+  - id: mod_belt
+    part: modular_engine_drive_belt
+    pos: [-2, 1, 3]
+    local_y: "+z"
+    local_x: "+x"
+
+  # FAULT A: Starter mounted on drive belt, but local_z="+x" instead of "+z" (orthogonal!)
+  - id: bad_starter
+    part: modular_engine_starter
+    pos: [-2, 2, 3]
+    local_y: "+y"
+    local_z: "+x"
+
+  # Cylinder 1 at Z=0 has air/fuel/exhaust manifolds (all missing pipes/blocked!)
+  - id: cyl_main
+    part: modular_engine_cylinder_straight
+    pos: [-2, 2, 0]
+    local_y: "+y"
+    local_z: "+z"
+  # FAULT B: Cylinder 2 at Z=2 is NOT touching cyl_main (gap at Z=1, no manifold bridge!)
+  - id: cyl_isolated
+    part: modular_engine_cylinder_straight
+    pos: [-2, 2, 2]
+    local_y: "+y"
+    local_z: "+z"
+
+  # FAULT C: Air manifold whose fluid port faces +Z into a solid block (blocked!)
+  - id: bad_air_man
+    part: modular_engine_air_manifold
+    pos: [-3, 2, 0]
+    local_y: "-x"
+    local_z: "+z"
+  - id: air_blocker
+    part: 01_block
+    pos: [-3, 2, 1]
+
+  # FAULT D: Fuel manifold with no fuel tank piped
+  - id: bad_fuel_man
+    part: modular_engine_intake_manifold
+    pos: [-1, 2, 0]
+    local_y: "+x"
+    local_z: "-z"
+
+  # FAULT E: Exhaust manifold with no exhaust outlet piped
+  - id: bad_exh_man
+    part: modular_engine_exhaust_manifold_straight
+    pos: [-2, 2, -1]
+    local_y: "-z"
+    local_x: "+x"
+
+  # =========================================================================
+  # 2. BROKEN JET ENGINE (Right side X=+2):
+  #    - Combustion chamber is placed BACKWARDS (local_y: "+z" instead of "-z")
+  #      -> JET_MISALIGNED + JET_INCOMPLETE_CHAIN
+  # =========================================================================
+  - id: jet_intake
+    part: jet_engine_intake_small
+    pos: [2, 2, 4]
+    local_y: "+z"
+    local_x: "+x"
+  - id: jet_comp
+    part: jet_engine_compressor
+    pos: [2, 2, 1]
+    local_y: "-z"
+    local_x: "+x"
+  # FAULT F: Reversed combustion chamber (flow points +Z back into compressor instead of -Z!)
+  - id: jet_comb_reversed
+    part: jet_engine_combustion_chamber
+    pos: [2, 2, -3]
+    local_y: "+z"
+    local_x: "+x"
+
+  # =========================================================================
+  # 3. FROZEN MULTIBODY PIVOT (Rear center X=0, Z=-3):
+  #    - Parent and child placed on the SAME body -> MULTIBODY_SAME_BODY
+  # =========================================================================
+  - id: frozen_pivot_a
+    part: multibody_compact_pivot_robotic_a
+    pos: [0, 1, -3]
+    local_y: "+y"
+    local_z: "+z"
+  - id: frozen_pivot_b
+    part: multibody_compact_pivot_b
+    pos: [0, 2, -3]
+    local_y: "+y"
+    local_z: "+z"
+
+  # =========================================================================
+  # 4. WEAPON CALIBER MISMATCH & VOXEL OVERLAP (Rear left X=-3, Z=-3):
+  # =========================================================================
+  - id: gun_heavy
+    part: gun_m
+    pos: [-3, 3, -3]
+    local_y: "+y"
+    local_z: "+z"
+  # FAULT G: Light autocannon barrel mounted on Heavy autocannon -> WEAPON_BARREL_CLASS_MISMATCH
+  - id: wrong_barrel
+    part: gun_s_barrel
+    pos: [-3, 12, -3]
+    local_y: "+y"
+    local_z: "+z"
+
+  # FAULT H: Overlapping block occupying same voxel as base platform (0, 0, 0)
+  - id: overlap_block
+    part: 01_block
+    pos: [0, 0, 0]

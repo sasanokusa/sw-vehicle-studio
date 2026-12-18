@@ -1,0 +1,1677 @@
+<?xml version='1.0' encoding='utf-8'?>
+<vehicle data_version="3" bodies_id="2">
+	<editor_placement_offset y="0.250000" />
+	<authors />
+	<bodies>
+		<body unique_id="1">
+			<components>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-5" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-4" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-3" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-2" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6" />
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="2" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="3" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="4" z="3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="-7" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="-6" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="-5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="-4" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="-3" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="-2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="-1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="1" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="2" />
+					</o>
+				</c>
+				<c d="01_block_weight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="5" z="3" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp x="-2" y="1" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp x="-2" y="1" z="1" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp x="-2" y="1" z="2" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp x="-1" y="1" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp x="-1" y="1" z="1" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp x="-1" y="1" z="2" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp y="1" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp y="1" z="1" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="475569" ac="475569" sc="6">
+						<vp y="1" z="2" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="-5" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="-4" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="-3" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="-2" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="-1" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="1" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="2" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="3" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="4" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="5" y="1" z="-7" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="3" y="1" z="-6" />
+					</o>
+				</c>
+				<c>
+					<o r="1,0,0,0,1,0,0,0,1" bc="1e293b" ac="1e293b" sc="6">
+						<vp x="3" y="1" z="-5" />
+					</o>
+				</c>
+				<c d="modular_engine_crankshaft">
+					<o r="1,0,0,0,0,1,0,-1,0" bc="64748b" ac="64748b" sc="6">
+						<vp y="3" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_crankshaft">
+					<o r="1,0,0,0,0,1,0,-1,0" bc="64748b" ac="64748b" sc="6">
+						<vp y="3" z="1" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_drive_belt">
+					<o r="1,0,0,0,0,1,0,-1,0" bc="f59e0b" ac="f59e0b" sc="6">
+						<vp y="3" z="2" />
+					</o>
+				</c>
+				<c d="modular_engine_clutch">
+					<o r="1,0,0,0,0,-1,0,1,0" bc="f59e0b" ac="f59e0b" sc="6">
+						<vp y="3" z="-1" />
+						<logic_slots>
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_starter">
+					<o r="0,-1,0,1,0,0,0,0,1" bc="eab308" ac="eab308" sc="6">
+						<vp x="1" y="3" z="2" />
+						<logic_slots>
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_cylinder_straight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp y="4" z="1" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_cylinder_straight">
+					<o r="0,-1,0,1,0,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="1" y="3" z="1" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_cylinder_straight">
+					<o r="0,1,0,-1,0,0,0,0,1" bc="334155" ac="334155" sc="6">
+						<vp x="-1" y="3" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_manifold_corner">
+					<o r="0,0,-1,0,1,0,1,0,0" bc="475569" ac="475569" sc="6">
+						<vp x="1" y="4" z="1" />
+					</o>
+				</c>
+				<c d="modular_engine_manifold_corner">
+					<o r="0,0,1,0,1,0,-1,0,0" bc="475569" ac="475569" sc="6">
+						<vp x="-1" y="4" />
+					</o>
+				</c>
+				<c d="modular_engine_manifold_t">
+					<o r="0,-1,0,0,0,-1,1,0,0" bc="475569" ac="475569" sc="6">
+						<vp y="4" />
+					</o>
+				</c>
+				<c d="trans_t">
+					<o r="1,0,0,0,0,1,0,-1,0" bc="f59e0b" ac="f59e0b" sc="6">
+						<vp y="3" z="-2" />
+					</o>
+				</c>
+				<c d="modular_engine_gearbox_1x1">
+					<o r="0,1,0,1,0,0,0,0,-1" bc="ef4444" ac="ef4444" sc="6" gear_ratio_1="7" gear_ratio_2="5">
+						<vp x="-1" y="3" z="-2" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="turbocharger_small">
+					<o r="0,0,1,1,0,0,0,1,0" bc="ef4444" ac="ef4444" sc="6" fluid_filter="4294967295">
+						<vp x="-2" y="3" z="-2" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="trans_t">
+					<o r="-1,0,0,0,1,0,0,0,-1" bc="f87171" ac="f87171" sc="6">
+						<vp x="-3" y="3" z="-2" />
+					</o>
+				</c>
+				<c d="air_filter">
+					<o r="1,0,0,0,-1,0,0,0,-1" bc="f87171" ac="f87171" sc="6" fluid_filter="4294967295">
+						<vp x="-3" y="2" z="-2" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="air_filter">
+					<o r="1,0,0,0,1,0,0,0,1" bc="f87171" ac="f87171" sc="6" fluid_filter="4294967295">
+						<vp x="-3" y="4" z="-2" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="trans_corner">
+					<o r="0,1,0,1,0,0,0,0,-1" bc="dc2626" ac="dc2626" sc="6">
+						<vp x="-2" y="4" z="-2" />
+					</o>
+				</c>
+				<c d="fluid_pressure">
+					<o r="0,-1,0,0,0,-1,1,0,0" bc="fb7185" ac="fb7185" sc="6" fluid_filter="4294967295">
+						<vp x="-2" y="4" z="-3" />
+						<logic_slots>
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="trans_angle">
+					<o r="1,0,0,0,0,1,0,-1,0" bc="dc2626" ac="dc2626" sc="6">
+						<vp x="-1" y="4" z="-2" />
+					</o>
+				</c>
+				<c d="trans_angle">
+					<o r="0,0,1,0,-1,0,1,0,0" bc="dc2626" ac="dc2626" sc="6">
+						<vp x="-1" y="4" z="-1" />
+					</o>
+				</c>
+				<c d="modular_engine_air_manifold">
+					<o r="1,0,0,0,0,-1,0,1,0" bc="dc2626" ac="dc2626" sc="6">
+						<vp x="-1" y="3" z="-1" />
+						<logic_slots>
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="fluid_radiator_electric">
+					<o r="0,1,0,1,0,0,0,0,-1" bc="0ea5e9" ac="0ea5e9" sc="6" fluid_filter="4294967295">
+						<vp x="-2" y="3" z="1" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_fluid_pump">
+					<o r="-1,0,0,0,-1,0,0,0,1" bc="0284c7" ac="0284c7" sc="6">
+						<vp y="2" z="2" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="trans_straight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="38bdf8" ac="38bdf8" sc="6">
+						<vp x="-1" y="2" z="2" />
+					</o>
+				</c>
+				<c d="modular_engine_coolant_manifold">
+					<o r="0,0,-1,0,-1,0,-1,0,0" bc="0284c7" ac="0284c7" sc="6">
+						<vp x="-1" y="2" />
+						<logic_slots>
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="trans_angle">
+					<o r="1,0,0,0,0,1,0,-1,0" bc="38bdf8" ac="38bdf8" sc="6">
+						<vp y="2" />
+					</o>
+				</c>
+				<c d="trans_straight">
+					<o r="0,0,1,0,1,0,-1,0,0" bc="38bdf8" ac="38bdf8" sc="6">
+						<vp y="2" z="1" />
+					</o>
+				</c>
+				<c d="modular_engine_exhaust_manifold_corner">
+					<o r="0,-1,0,0,0,1,-1,0,0" bc="94a3b8" ac="94a3b8" sc="6">
+						<vp y="4" z="2" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="fluid_port_end">
+					<o r="0,-1,0,1,0,0,0,0,1" bc="cbd5e1" ac="cbd5e1" sc="6" fluid_filter="4294967295">
+						<vp x="1" y="4" z="2" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_exhaust_manifold_corner">
+					<o r="1,0,0,0,-1,0,0,0,-1" bc="94a3b8" ac="94a3b8" sc="6">
+						<vp x="1" y="2" z="1" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="fluid_port_end">
+					<o r="1,0,0,0,0,1,0,-1,0" bc="cbd5e1" ac="cbd5e1" sc="6" fluid_filter="4294967295">
+						<vp x="1" y="2" z="2" />
+						<logic_slots>
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_intake_manifold">
+					<o r="0,1,0,1,0,0,0,0,-1" bc="d97706" ac="d97706" sc="6">
+						<vp x="1" y="4" />
+						<logic_slots>
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="modular_engine_intake_manifold">
+					<o r="-1,0,0,0,0,-1,0,-1,0" bc="d97706" ac="d97706" sc="6">
+						<vp x="1" y="3" />
+						<logic_slots>
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="trans_angle">
+					<o r="0,-1,0,0,0,-1,1,0,0" bc="f59e0b" ac="f59e0b" sc="6">
+						<vp x="1" y="2" />
+					</o>
+				</c>
+				<c d="modular_engine_gearbox_1x1">
+					<o r="1,0,0,0,0,-1,0,1,0" bc="64748b" ac="64748b" sc="6" gear_ratio_1="3" gear_ratio_2="1">
+						<vp y="3" z="-3" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="generator_medium">
+					<o r="1,0,0,0,0,-1,0,1,0" bc="475569" ac="475569" sc="6">
+						<vp y="3" z="-5" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="trans_angle">
+					<o r="0,0,-1,0,-1,0,-1,0,0" bc="b45309" ac="b45309" sc="6">
+						<vp x="1" y="4" z="-1" />
+					</o>
+				</c>
+				<c d="trans_straight">
+					<o r="0,1,0,-1,0,0,0,0,1" bc="b45309" ac="b45309" sc="6">
+						<vp x="1" y="3" z="-1" />
+					</o>
+				</c>
+				<c d="trans_t">
+					<o r="0,0,-1,0,1,0,1,0,0" bc="b45309" ac="b45309" sc="6">
+						<vp x="1" y="2" z="-1" />
+					</o>
+				</c>
+				<c d="trans_angle">
+					<o r="0,-1,0,1,0,0,0,0,1" bc="b45309" ac="b45309" sc="6">
+						<vp x="1" y="1" z="-1" />
+					</o>
+				</c>
+				<c d="trans_straight">
+					<o r="1,0,0,0,1,0,0,0,1" bc="b45309" ac="b45309" sc="6">
+						<vp x="2" y="1" z="-1" />
+					</o>
+				</c>
+				<c d="fluid_tank_small">
+					<o r="0,1,0,-1,0,0,0,0,1" bc="92400e" ac="92400e" sc="6" fluid_type="1" fluid_filter="4294967295">
+						<vp x="3" y="1" z="-1" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="battery_medium">
+					<o r="1,0,0,0,1,0,0,0,1" bc="16a34a" ac="16a34a" sc="6">
+						<vp x="-4" y="1" z="-6" />
+						<logic_slots>
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="button_toggle">
+					<o r="-1,0,0,0,1,0,0,0,-1" sc="6" custom_name="RUN / START">
+						<vp x="-5" y="2" z="-7" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="button_toggle">
+					<o r="-1,0,0,0,1,0,0,0,-1" sc="6" custom_name="GEN 1:1 (Default 2:3 Peak)">
+						<vp x="-4" y="2" z="-7" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="button_toggle">
+					<o r="-1,0,0,0,1,0,0,0,-1" sc="6" custom_name="IMPELLER 2:1 (Default 3:1)">
+						<vp x="-3" y="2" z="-7" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="digital_display">
+					<o r="0,0,1,0,1,0,-1,0,0" sc="6" custom_name="Medium Gen [SW]" decimal_point_pos="3">
+						<vp x="-1" y="2" z="-7" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="digital_display">
+					<o r="0,0,1,0,1,0,-1,0,0" sc="6" custom_name="Engine RPS" decimal_point_pos="3">
+						<vp x="1" y="2" z="-7" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="digital_display">
+					<o r="0,0,1,0,1,0,-1,0,0" sc="6" custom_name="AFR (Target ~13.7)" decimal_point_pos="3">
+						<vp x="3" y="2" z="-7" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="digital_display">
+					<o r="0,0,1,0,1,0,-1,0,0" sc="6" custom_name="Boost [atm]" decimal_point_pos="2">
+						<vp x="5" y="2" z="-7" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="digital_display">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6" custom_name="Cylinder Temp [C]" decimal_point_pos="3">
+						<vp x="3" y="2" z="-5" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="sign_na">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6" custom_name="SWVS_LOG:diesel_3cyl_micro_impeller:10">
+						<vp x="5" y="1" z="-4" />
+					</o>
+				</c>
+				<c d="dial">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6" custom_name="LOG:AIR_CMD">
+						<vp x="5" y="1" z="-3" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="dial">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6" custom_name="LOG:FUEL_CMD">
+						<vp x="5" y="1" z="-2" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="dial">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6" custom_name="LOG:CLUTCH">
+						<vp x="5" y="1" z="-1" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="dial">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6" custom_name="LOG:CYL_AIR">
+						<vp x="5" y="1" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="dial">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6" custom_name="LOG:CYL_FUEL">
+						<vp x="5" y="1" z="1" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="dial">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6" custom_name="LOG:BOOST_ATM">
+						<vp x="5" y="1" z="2" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="microprocessor">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6">
+						<microprocessor_definition name="3Cyl MicroImpeller Peak ECU" description="60Hz pressure-feedforward multiplicative PD ratio AFR controller (Stoich 0.2, zero oscillation) + smooth clutch engagement to spool 3:1/2:1 Small Impeller Pump." width="2" length="6" id_counter="200" id_counter_node="11">
+							<nodes>
+								<n id="1" component_id="1">
+									<node label="cyl_comp" description="" mode="1" type="5" />
+								</n>
+								<n id="2" component_id="2">
+									<node label="run_in" description="" mode="1">
+										<position x="1" />
+									</node>
+								</n>
+								<n id="3" component_id="3">
+									<node label="rps_in" description="" mode="1" type="1">
+										<position z="1" />
+									</node>
+								</n>
+								<n id="4" component_id="4">
+									<node label="boost_in" description="" mode="1" type="1">
+										<position x="1" z="1" />
+									</node>
+								</n>
+								<n id="5" component_id="5">
+									<node label="air_out" description="" type="1">
+										<position z="2" />
+									</node>
+								</n>
+								<n id="6" component_id="6">
+									<node label="fuel_out" description="" type="1">
+										<position x="1" z="2" />
+									</node>
+								</n>
+								<n id="7" component_id="7">
+									<node label="cool_cl_out" description="" type="1">
+										<position z="3" />
+									</node>
+								</n>
+								<n id="8" component_id="8">
+									<node label="clutch_out" description="" type="1">
+										<position x="1" z="3" />
+									</node>
+								</n>
+								<n id="9" component_id="9">
+									<node label="afr_out" description="" type="1">
+										<position z="4" />
+									</node>
+								</n>
+								<n id="10" component_id="10">
+									<node label="temp_out" description="" type="1">
+										<position x="1" z="4" />
+									</node>
+								</n>
+								<n id="11" component_id="11">
+									<node label="starter_out" description="">
+										<position z="5" />
+									</node>
+								</n>
+							</nodes>
+							<group>
+								<data>
+									<inputs />
+									<outputs />
+								</data>
+								<components>
+									<c type="40">
+										<object id="50" count="2" offset="9">
+											<pos x="-4" y="4" />
+											<in1 component_id="3" />
+											<in2 component_id="4" />
+											<inc component_id="1" />
+										</object>
+									</c>
+									<c type="41">
+										<object id="51" count="1">
+											<pos x="-2" y="4" />
+											<in1 component_id="2" />
+											<inc component_id="50" />
+										</object>
+									</c>
+									<c type="56">
+										<object id="52" script="local trim = 1.0&#10;local air_s = 0.0&#10;local clutch_s = 0.0&#10;local afr_f = 13.7&#10;local prev_afr = 13.7&#10;local rps_f = 0.0&#10;local pf = 1.0&#10;local function cl(x, a, b) return x &lt; a and a or (x &gt; b and b or x) end&#10;local function rl(v, t, s) return t &gt; v + s and v + s or (t &lt; v - s and v - s or t) end&#10;function onTick()&#10;  local run = input.getBool(1)&#10;  local air_v = input.getNumber(1)&#10;  local fuel_v = input.getNumber(2)&#10;  local temp_c = input.getNumber(3)&#10;  local rps = input.getNumber(10)&#10;  local p_atm = math.max(input.getNumber(11), 0.5)&#10;  rps_f = rps_f + (rps - rps_f) * 0.25&#10;  pf = pf + (p_atm - pf) * 0.20&#10;  local target_afr = 13.6 + cl(0.004 * temp_c, 0.0, 0.4)&#10;  local raw_afr = 0.0&#10;  if fuel_v &gt; 1e-6 and air_v &gt; 1e-6 then&#10;    raw_afr = cl((air_v * 1000.0) / (fuel_v * 1000.0), 3.0, 40.0)&#10;    afr_f = afr_f + (raw_afr - afr_f) * 0.22&#10;  end&#10;  if not run then&#10;    trim = 1.0&#10;    air_s = 0.0&#10;    clutch_s = 0.0&#10;    afr_f = target_afr&#10;    prev_afr = target_afr&#10;    output.setNumber(1, 0.0)&#10;    output.setNumber(2, 0.0)&#10;    output.setNumber(4, 0.0)&#10;    output.setNumber(5, 0.0)&#10;    output.setNumber(6, 0.0)&#10;    output.setNumber(7, temp_c)&#10;    output.setBool(1, false)&#10;    return&#10;  end&#10;  local cranking = (rps &lt; 2.6)&#10;  local rps_lim = cl((23.5 - rps_f) * 0.28, 0.15, 1.0)&#10;  local tmp_lim = cl((108.0 - temp_c) * 0.10, 0.25, 1.0)&#10;  local air_tgt = cranking and 0.65 or math.min(rps_lim, tmp_lim)&#10;  air_s = rl(air_s, air_tgt, 0.025)&#10;  local p_frac = cl((pf - 1.0) / 59.0, 0.0, 1.0)&#10;  local k_ff = 0.25 + p_frac * 0.37&#10;  if cranking then&#10;    trim = trim + (1.0 - trim) * 0.05&#10;    prev_afr = afr_f&#10;  elseif raw_afr &gt; 3.5 and raw_afr &lt; 35.0 then&#10;    local err = afr_f - target_afr&#10;    local dafr = afr_f - prev_afr&#10;    prev_afr = afr_f&#10;    if math.abs(err) &gt; 0.03 or math.abs(dafr) &gt; 0.02 then&#10;      local corr = cl(((err + dafr * 2.5) / target_afr) * 0.030, -0.015, 0.015)&#10;      trim = cl(trim * (1.0 + corr), 0.50, 1.80)&#10;    end&#10;  end&#10;  local fuel_cmd = cl(air_s * k_ff * trim, 0.04, 1.0)&#10;  local tgt_cl = (rps &gt;= 3.8) and 1.0 or 0.0&#10;  clutch_s = clutch_s + (tgt_cl - clutch_s) * 0.05&#10;  local cool_cl = (rps &lt; 2.2) and 0.0 or 1.0&#10;  output.setNumber(1, air_s)&#10;  output.setNumber(2, fuel_cmd)&#10;  output.setNumber(4, cool_cl)&#10;  output.setNumber(5, cl(clutch_s, 0.0, 1.0))&#10;  output.setNumber(6, raw_afr &gt; 0.0 and afr_f or 0.0)&#10;  output.setNumber(7, temp_c)&#10;  output.setBool(1, cranking)&#10;end&#10;">
+											<pos x="2" y="4" />
+											<in1 component_id="51" />
+										</object>
+									</c>
+									<c type="31">
+										<object id="53">
+											<pos x="6" y="4" />
+											<in1 component_id="52" />
+										</object>
+									</c>
+									<c type="31">
+										<object id="54" i="1">
+											<pos x="6" y="3" />
+											<in1 component_id="52" />
+										</object>
+									</c>
+									<c type="31">
+										<object id="55" i="3">
+											<pos x="6" y="2" />
+											<in1 component_id="52" />
+										</object>
+									</c>
+									<c type="31">
+										<object id="56" i="4">
+											<pos x="6" y="1" />
+											<in1 component_id="52" />
+										</object>
+									</c>
+									<c type="31">
+										<object id="57" i="5">
+											<pos x="6" y="0" />
+											<in1 component_id="52" />
+										</object>
+									</c>
+									<c type="31">
+										<object id="58" i="6">
+											<pos x="6" y="-1" />
+											<in1 component_id="52" />
+										</object>
+									</c>
+									<c type="29">
+										<object id="59">
+											<pos x="6" y="-4" />
+											<in1 component_id="52" />
+										</object>
+									</c>
+								</components>
+								<components_bridge>
+									<c type="4">
+										<object id="1">
+											<pos x="-10" y="8" />
+										</object>
+									</c>
+									<c>
+										<object id="2">
+											<pos x="-10" y="7" />
+										</object>
+									</c>
+									<c type="2">
+										<object id="3">
+											<pos x="-10" y="6" />
+										</object>
+									</c>
+									<c type="2">
+										<object id="4">
+											<pos x="-10" y="5" />
+										</object>
+									</c>
+									<c type="3">
+										<object id="5">
+											<pos x="12" y="4" />
+											<in1 component_id="53" />
+										</object>
+									</c>
+									<c type="3">
+										<object id="6">
+											<pos x="12" y="3" />
+											<in1 component_id="54" />
+										</object>
+									</c>
+									<c type="3">
+										<object id="7">
+											<pos x="12" y="2" />
+											<in1 component_id="55" />
+										</object>
+									</c>
+									<c type="3">
+										<object id="8">
+											<pos x="12" y="1" />
+											<in1 component_id="56" />
+										</object>
+									</c>
+									<c type="3">
+										<object id="9">
+											<pos x="12" y="0" />
+											<in1 component_id="57" />
+										</object>
+									</c>
+									<c type="3">
+										<object id="10">
+											<pos x="12" y="-1" />
+											<in1 component_id="58" />
+										</object>
+									</c>
+									<c type="1">
+										<object id="11">
+											<pos x="12" y="-2" />
+											<in1 component_id="59" />
+										</object>
+									</c>
+								</components_bridge>
+								<groups />
+							</group>
+						</microprocessor_definition>
+						<vp x="-5" y="1" z="-4" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+				<c d="microprocessor">
+					<o r="1,0,0,0,1,0,0,0,1" sc="6">
+						<microprocessor_definition name="Cylinder Raw Telemetry Reader" description="Generated by swstudio" width="2" length="2" id_counter="200" id_counter_node="3">
+							<nodes>
+								<n id="1" component_id="1">
+									<node label="cyl_in" description="" mode="1" type="5" />
+								</n>
+								<n id="2" component_id="2">
+									<node label="air_out" description="" type="1">
+										<position x="1" />
+									</node>
+								</n>
+								<n id="3" component_id="3">
+									<node label="fuel_out" description="" type="1">
+										<position z="1" />
+									</node>
+								</n>
+							</nodes>
+							<group>
+								<data>
+									<inputs />
+									<outputs />
+								</data>
+								<components>
+									<c type="56">
+										<object id="50" script="function onTick()&#10;  output.setNumber(1, input.getNumber(1))&#10;  output.setNumber(2, input.getNumber(2))&#10;end&#10;">
+											<pos x="2" y="4" />
+											<in1 component_id="1" />
+										</object>
+									</c>
+									<c type="31">
+										<object id="51">
+											<pos x="6" y="4" />
+											<in1 component_id="50" />
+										</object>
+									</c>
+									<c type="31">
+										<object id="52" i="1">
+											<pos x="6" y="3" />
+											<in1 component_id="50" />
+										</object>
+									</c>
+								</components>
+								<components_bridge>
+									<c type="4">
+										<object id="1">
+											<pos x="-10" y="8" />
+										</object>
+									</c>
+									<c type="3">
+										<object id="2">
+											<pos x="12" y="7" />
+											<in1 component_id="51" />
+										</object>
+									</c>
+									<c type="3">
+										<object id="3">
+											<pos x="12" y="6" />
+											<in1 component_id="52" />
+										</object>
+									</c>
+								</components_bridge>
+								<groups />
+							</group>
+						</microprocessor_definition>
+						<vp x="2" y="1" z="2" />
+						<logic_slots>
+							<slot />
+							<slot />
+							<slot />
+						</logic_slots>
+					</o>
+				</c>
+			</components>
+		</body>
+	</bodies>
+	<logic_node_links>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="-4" y="2" z="-5" />
+			<voxel_pos_1 y="3" z="-6" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 y="3" z="-6" />
+			<voxel_pos_1 x="1" y="3" z="2" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="1" y="3" z="2" />
+			<voxel_pos_1 x="-2" y="3" z="1" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="-2" y="3" z="1" />
+			<voxel_pos_1 x="-1" y="3" z="-2" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="-1" y="3" z="-2" />
+			<voxel_pos_1 y="3" z="-3" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 y="3" z="-3" />
+			<voxel_pos_1 x="-5" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="-5" y="2" z="-7" />
+			<voxel_pos_1 x="-4" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="-4" y="2" z="-7" />
+			<voxel_pos_1 x="-3" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="-3" y="2" z="-7" />
+			<voxel_pos_1 x="-1" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="-1" y="2" z="-7" />
+			<voxel_pos_1 x="1" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="1" y="2" z="-7" />
+			<voxel_pos_1 x="3" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="3" y="2" z="-7" />
+			<voxel_pos_1 x="5" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="5" y="2" z="-7" />
+			<voxel_pos_1 x="3" y="2" z="-5" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="3" y="2" z="-5" />
+			<voxel_pos_1 x="5" y="1" z="-3" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="5" y="1" z="-3" />
+			<voxel_pos_1 x="5" y="1" z="-2" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="5" y="1" z="-2" />
+			<voxel_pos_1 x="5" y="1" z="-1" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="5" y="1" z="-1" />
+			<voxel_pos_1 x="5" y="1" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="5" y="1" />
+			<voxel_pos_1 x="5" y="1" z="1" />
+		</logic_node_link>
+		<logic_node_link type="4">
+			<voxel_pos_0 x="5" y="1" z="1" />
+			<voxel_pos_1 x="5" y="1" z="2" />
+		</logic_node_link>
+		<logic_node_link type="5">
+			<voxel_pos_0 y="4" z="1" />
+			<voxel_pos_1 x="-5" y="1" z="-4" />
+		</logic_node_link>
+		<logic_node_link type="5">
+			<voxel_pos_0 y="4" z="1" />
+			<voxel_pos_1 x="2" y="1" z="2" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 y="3" z="1" />
+			<voxel_pos_1 x="-5" y="1" z="-3" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-2" y="4" z="-4" />
+			<voxel_pos_1 x="-4" y="1" z="-3" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-5" y="2" z="-7" />
+			<voxel_pos_1 x="-4" y="1" z="-4" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-4" y="2" z="-7" />
+			<voxel_pos_1 y="3" z="-3" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-3" y="2" z="-7" />
+			<voxel_pos_1 x="-1" y="3" z="-2" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-5" y="1" z="-2" />
+			<voxel_pos_1 x="-1" y="3" z="-1" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-4" y="1" z="-2" />
+			<voxel_pos_1 x="1" y="4" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-4" y="1" z="-2" />
+			<voxel_pos_1 x="1" y="3" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-5" y="1" z="-1" />
+			<voxel_pos_1 y="2" z="2" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-4" y="1" z="-1" />
+			<voxel_pos_1 y="3" z="-1" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-5" y="1" z="1" />
+			<voxel_pos_1 x="1" y="3" z="2" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-5" y="2" z="-7" />
+			<voxel_pos_1 x="-2" y="4" z="1" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-5" y="2" z="-7" />
+			<voxel_pos_1 x="-2" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-5" y="2" z="-7" />
+			<voxel_pos_1 y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-5" y="2" z="-7" />
+			<voxel_pos_1 x="2" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-5" y="2" z="-7" />
+			<voxel_pos_1 x="4" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link>
+			<voxel_pos_0 x="-5" y="2" z="-7" />
+			<voxel_pos_1 x="3" y="2" z="-4" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 y="3" z="-5" />
+			<voxel_pos_1 x="-1" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 y="3" z="1" />
+			<voxel_pos_1 x="1" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-5" y="1" />
+			<voxel_pos_1 x="3" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-2" y="4" z="-4" />
+			<voxel_pos_1 x="5" y="2" z="-7" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-4" y="1" />
+			<voxel_pos_1 x="3" y="2" z="-5" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-5" y="1" z="-2" />
+			<voxel_pos_1 x="5" y="1" z="-3" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-4" y="1" z="-2" />
+			<voxel_pos_1 x="5" y="1" z="-2" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-4" y="1" z="-1" />
+			<voxel_pos_1 x="5" y="1" z="-1" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="3" y="1" z="2" />
+			<voxel_pos_1 x="5" y="1" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="2" y="1" z="3" />
+			<voxel_pos_1 x="5" y="1" z="1" />
+		</logic_node_link>
+		<logic_node_link type="1">
+			<voxel_pos_0 x="-2" y="4" z="-4" />
+			<voxel_pos_1 x="5" y="1" z="2" />
+		</logic_node_link>
+	</logic_node_links>
+</vehicle>

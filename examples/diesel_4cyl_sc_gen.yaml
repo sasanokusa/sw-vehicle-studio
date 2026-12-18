@@ -1,0 +1,500 @@
+swvs_version: "1.0"
+name: "SWVS 4Cyl SC GenBench"
+description: "1x1 Inline-4 Belt-Supercharged Modular Diesel Engine driving a Medium Generator (1:1 direct) with 60Hz closed-loop Stoich 0.2 AFR-PID ECU, closed-loop 3x3 electric radiator cooling, and live SW/RPS/AFR/Temp displays."
+editor_offset_y: 0.25
+
+bodies:
+  - id: main
+    unique_id: 1
+    structures:
+      # Heavy base skid plate (9x1x12, X=-4..4, Z=-5..6, Y=0)
+      - kind: box
+        part: 01_block_weight
+        from: [-4, 0, -5]
+        to: [4, 0, 6]
+        color: "334155"
+
+      # Engine & generator mounting cradle rails (Y=1, clear of generator_medium X=-1..1 Z=-4..-2 and pipes)
+      - kind: box
+        part: 01_block
+        from: [0, 1, 0]
+        to: [0, 1, 4]
+        color: "475569"
+
+      # Front instrument console wall at Z=-5 (Y=1)
+      - kind: box
+        part: 01_block
+        from: [-4, 1, -5]
+        to: [4, 1, -5]
+        color: "1e293b"
+
+      # Support pedestal under Temp digital display at (3, 2, -4..-3)
+      - kind: points
+        part: 01_block
+        color: "1e293b"
+        points:
+          - [3, 1, -4]
+          - [3, 1, -3]
+
+    parts:
+      # =====================================================================
+      # 1. INLINE-4 CRANKSHAFT, DRIVE BELT, CLUTCH & MEDIUM GENERATOR (X=0, Y=2)
+      # =====================================================================
+      - id: crank_1
+        part: modular_engine_crankshaft
+        pos: [0, 2, 0]
+        local_y: "+z"
+        local_x: "+x"
+      - id: crank_2
+        part: modular_engine_crankshaft
+        pos: [0, 2, 1]
+        local_y: "+z"
+        local_x: "+x"
+      - id: crank_3
+        part: modular_engine_crankshaft
+        pos: [0, 2, 2]
+        local_y: "+z"
+        local_x: "+x"
+      - id: crank_4
+        part: modular_engine_crankshaft
+        pos: [0, 2, 3]
+        local_y: "+z"
+        local_x: "+x"
+
+      # Front Drive Belt (couples onto crank_4 via -local_y=-Z, belt align = +Z)
+      - id: drive_belt
+        part: modular_engine_drive_belt
+        pos: [0, 2, 4]
+        local_y: "+z"
+        local_x: "+x"
+
+      # Rear Clutch (couples onto crank_1 via -local_y=+Z, outputs RPS along +local_y=-Z)
+      - id: clutch
+        part: modular_engine_clutch
+        pos: [0, 2, -1]
+        local_y: "-z"
+        local_x: "+x"
+
+      # Medium Generator (1:1 direct drive from clutch! RPS port at (0,2,-2) facing +Z)
+      - id: gen_med
+        part: generator_medium
+        pos: [0, 2, -3]
+        local_y: "-z"
+        local_x: "+x"
+
+      # =====================================================================
+      # 2. INLINE-4 CYLINDERS (X=0, Y=3, Z=0..3 — auto-bridged manifold chain!)
+      # =====================================================================
+      - id: cyl_1
+        part: modular_engine_cylinder_straight
+        pos: [0, 3, 0]
+        local_y: "+y"
+        local_z: "+z"
+      - id: cyl_2
+        part: modular_engine_cylinder_straight
+        pos: [0, 3, 1]
+        local_y: "+y"
+        local_z: "+z"
+      - id: cyl_3
+        part: modular_engine_cylinder_straight
+        pos: [0, 3, 2]
+        local_y: "+y"
+        local_z: "+z"
+      - id: cyl_4
+        part: modular_engine_cylinder_straight
+        pos: [0, 3, 3]
+        local_y: "+y"
+        local_z: "+z"
+
+      # =====================================================================
+      # 3. BELT-DRIVEN STARTER, MECHANICAL SUPERCHARGER & COOLANT PUMP (Z=4)
+      # =====================================================================
+      - id: starter
+        part: modular_engine_starter
+        pos: [0, 3, 4]
+        local_y: "+y"
+        local_z: "+z"
+
+      # Mechanical Belt-Driven Supercharger Pump (-X side of drive_belt)
+      # Fluid In faces -Z -> air_filter at (-1,2,3); Fluid Out faces +Y -> p_sc at (-1,3,4) -> air_man at (-1,3,3)
+      - id: sc_pump
+        part: modular_engine_fluid_pump
+        pos: [-1, 2, 4]
+        local_y: "-x"
+        local_z: "+z"
+      - id: air_flt
+        part: air_filter
+        pos: [-1, 2, 3]
+        local_y: "-z"
+        local_x: "+x"
+      - id: p_sc
+        part: trans_angle
+        pos: [-1, 3, 4]
+        local_x: "+y"
+        local_y: "-z"
+        local_z: "-x"
+      - id: air_man
+        part: modular_engine_air_manifold
+        pos: [-1, 3, 3]
+        local_y: "-x"
+        local_z: "+z"
+
+      # Belt-Driven Coolant Pump (+X side of drive_belt) + Closed 2-Port 3x3 Electric Radiator Loop
+      # Fluid In faces -Z -> p_cool_a at (1,2,3) <- cool_man.Coolant A; Fluid Out faces -Y -> p_cool_1 -> rad.Fluid A
+      - id: cool_pump
+        part: modular_engine_fluid_pump
+        pos: [1, 2, 4]
+        local_y: "+x"
+        local_z: "+z"
+      - id: cool_man
+        part: modular_engine_coolant_manifold
+        pos: [1, 3, 3]
+        local_y: "+x"
+        local_z: "-y"
+      - id: p_cool_a
+        part: trans_angle
+        pos: [1, 2, 3]
+        local_x: "-z"
+        local_y: "+y"
+        local_z: "+x"
+      - id: p_cool_1
+        part: trans_angle
+        pos: [1, 1, 4]
+        local_x: "-z"
+        local_y: "+y"
+        local_z: "+x"
+      - id: p_cool_2
+        part: trans_straight
+        pos: [1, 1, 5]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+      - id: rad
+        part: fluid_radiator_electric
+        pos: [2, 2, 6]
+        local_x: "+x"
+        local_y: "-z"
+        local_z: "+y"
+      - id: p_cool_b1
+        part: trans_angle
+        pos: [1, 3, 5]
+        local_x: "-z"
+        local_y: "+y"
+        local_z: "+x"
+      - id: p_cool_b2
+        part: trans_angle
+        pos: [1, 4, 5]
+        local_x: "+z"
+        local_y: "-y"
+        local_z: "+x"
+      - id: p_cool_b3
+        part: trans_straight
+        pos: [1, 4, 4]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+      - id: p_cool_b4
+        part: trans_angle
+        pos: [1, 4, 3]
+        local_x: "-z"
+        local_y: "-y"
+        local_z: "-x"
+
+      # =====================================================================
+      # 4. DUAL FUEL MANIFOLDS + MEDIUM DIESEL TANK (Zero fuel starvation under boost!)
+      # =====================================================================
+      - id: fuel_man_1
+        part: modular_engine_intake_manifold
+        pos: [1, 3, 0]
+        local_y: "+x"
+        local_z: "+y"
+      - id: fuel_man_2
+        part: modular_engine_intake_manifold
+        pos: [1, 3, 2]
+        local_y: "+x"
+        local_z: "+y"
+      - id: p_f1
+        part: trans_angle
+        pos: [1, 4, 0]
+        local_x: "-z"
+        local_y: "-y"
+        local_z: "-x"
+      - id: p_f2
+        part: trans_angle
+        pos: [1, 4, 2]
+        local_x: "+z"
+        local_y: "-y"
+        local_z: "+x"
+      - id: p_ft
+        part: trans_t
+        pos: [1, 4, 1]
+        local_x: "-x"
+        local_y: "+z"
+        local_z: "+y"
+      - id: p_f3
+        part: trans_angle
+        pos: [2, 4, 1]
+        local_x: "+x"
+        local_y: "-y"
+        local_z: "-z"
+      - id: p_f4
+        part: trans_straight
+        pos: [2, 3, 1]
+        local_x: "+y"
+        local_y: "-x"
+        local_z: "+z"
+      - id: fuel_tank
+        part: fluid_tank_medium
+        pos: [2, 2, 1]
+        local_y: "+y"
+        local_z: "+z"
+
+      # =====================================================================
+      # 5. DUAL EXHAUST MANIFOLDS + FLUID EXHAUSTS (100% exhaust clearance!)
+      # =====================================================================
+      - id: exh_man_1
+        part: modular_engine_exhaust_manifold_straight
+        pos: [-1, 3, 0]
+        local_y: "-x"
+        local_z: "+z"
+      - id: exh_1
+        part: fluid_exhaust
+        pos: [-2, 3, 0]
+        local_y: "-x"
+        local_z: "+z"
+      - id: exh_man_2
+        part: modular_engine_exhaust_manifold_straight
+        pos: [-1, 3, 1]
+        local_y: "-x"
+        local_z: "+z"
+      - id: exh_2
+        part: fluid_exhaust
+        pos: [-2, 3, 1]
+        local_y: "-x"
+        local_z: "+z"
+
+      # =====================================================================
+      # 6. BATTERY & OPERATOR CONSOLE (SW / RPS / AFR / Temp Live Displays)
+      # =====================================================================
+      - id: bat
+        part: battery_medium
+        pos: [-3, 1, 2]
+        local_y: "+y"
+        local_z: "+z"
+
+      # Run / Ignition Toggle (press ON to start & run Supercharged at full power!)
+      - id: run_btn
+        part: button_toggle
+        pos: [-4, 2, -5]
+        local_y: "+y"
+        local_z: "-z"
+        props:
+          custom_name: "RUN / START"
+
+      # Supercharger Disable Toggle (OFF = Supercharged [default], ON = NA comparison!)
+      - id: sc_off_btn
+        part: button_toggle
+        pos: [4, 2, -5]
+        local_y: "+y"
+        local_z: "-z"
+        props:
+          custom_name: "SC OFF (NA Test)"
+
+      # 4 Digital Displays across front console (Z=-5, Y=2, XXX.X decimal_point_pos=3)
+      # Left-to-right: SW (Medium Gen) | RPS | AFR | Temp (C)
+      - id: disp_sw
+        part: digital_display
+        pos: [-2, 2, -5]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props:
+          custom_name: "Medium Gen [SW]"
+          decimal_point_pos: "3"
+      - id: disp_rps
+        part: digital_display
+        pos: [0, 2, -5]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props:
+          custom_name: "Engine RPS"
+          decimal_point_pos: "3"
+      - id: disp_afr
+        part: digital_display
+        pos: [2, 2, -5]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props:
+          custom_name: "AFR (Target ~13.7)"
+          decimal_point_pos: "3"
+      - id: disp_temp
+        part: digital_display
+        pos: [3, 2, -4]
+        local_y: "+y"
+        local_z: "+z"
+        props:
+          custom_name: "Cylinder Temp [C]"
+          decimal_point_pos: "3"
+
+      # External Telemetry Logger Tag + Internal Calibration Dials (X=4 rail, 10 Hz auto-logged!)
+      - id: log_tag
+        part: sign_na
+        pos: [4, 1, -2]
+        local_y: "+y"
+        local_z: "+z"
+        props: { custom_name: "SWVS_LOG:diesel_4cyl_sc_gen:10" }
+      - { id: log_air_cmd,  part: dial, pos: [4, 1, -1], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:AIR_CMD" } }
+      - { id: log_fuel_cmd, part: dial, pos: [4, 1,  0], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:FUEL_CMD" } }
+      - { id: log_clutch,   part: dial, pos: [4, 1,  1], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:CLUTCH" } }
+      - { id: log_cyl_air,  part: dial, pos: [4, 1,  2], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:CYL_AIR" } }
+      - { id: log_cyl_fuel, part: dial, pos: [4, 1,  3], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:CYL_FUEL" } }
+      - { id: log_fuel_l,   part: dial, pos: [4, 1,  4], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:FUEL_L" } }
+      - { id: log_bat,      part: dial, pos: [4, 1,  5], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:BAT" } }
+
+    microprocessors:
+      # 3x5 Closed-Loop Supercharged Stoich-0.2 AFR-PID ECU (runs identically in sim & Stormworks!)
+      - id: ecu_mc
+        name: "4Cyl SC AFR-PID ECU"
+        description: "Auto-starter, smooth generator clutch ramp, mechanical supercharger clutch, and closed-loop Stoich 0.2 AFR-PID controller + logger telemetry."
+        pos: [-4, 1, -4]
+        local_x: "+x"
+        local_z: "+z"
+        width: 3
+        length: 5
+        ports:
+          - { name: cyl_comp,   dir: in,  type: composite }
+          - { name: rps_in,     dir: in,  type: number, channel: 4 }
+          - { name: run_in,     dir: in,  type: bool,   channel: 1 }
+          - { name: sc_off_in,  dir: in,  type: bool,   channel: 2 }
+          - { name: starter,    dir: out, type: bool,   channel: 1 }
+          - { name: air_out,    dir: out, type: number, channel: 1 }
+          - { name: fuel_out,   dir: out, type: number, channel: 2 }
+          - { name: clutch_out, dir: out, type: number, channel: 3 }
+          - { name: sc_clutch,  dir: out, type: number, channel: 4 }
+          - { name: cool_cl,    dir: out, type: number, channel: 5 }
+          - { name: afr_out,    dir: out, type: number, channel: 6 }
+          - { name: temp_out,   dir: out, type: number, channel: 7 }
+          - { name: c_air_out,  dir: out, type: number, channel: 8 }
+          - { name: c_fuel_out, dir: out, type: number, channel: 9 }
+        lua: |
+          -- 4Cyl Supercharged Diesel ECU (Stoich 0.2 Closed-Loop AFR-PID, 60 Hz)
+          local fuel_cmd = 0.50
+          local air_cmd = 1.0
+          local cl_cmd = 0.0
+          local function clamp(x, a, b)
+            return x < a and a or (x > b and b or x)
+          end
+          function onTick()
+            local c_air = input.getNumber(1)
+            local c_fuel = input.getNumber(2)
+            local c_temp = input.getNumber(3)
+            local rps = input.getNumber(4)
+            local run = input.getBool(1)
+            local sc_off = input.getBool(2)
+
+            local afr = (c_fuel > 1e-7) and (c_air / c_fuel) or 0.0
+            local tgt_afr = 13.6 + clamp(c_temp * 0.004, 0.0, 0.4)
+
+            if not run then
+              cl_cmd = 0.0
+              fuel_cmd = 0.40
+              air_cmd = 1.0
+              output.setBool(1, false)
+              output.setNumber(1, 0.0)
+              output.setNumber(2, 0.0)
+              output.setNumber(3, 0.0)
+              output.setNumber(4, 0.0)
+              output.setNumber(5, 0.0)
+              output.setNumber(6, afr)
+              output.setNumber(7, c_temp)
+              output.setNumber(8, c_air * 1000.0)
+              output.setNumber(9, c_fuel * 1000.0)
+              return
+            end
+
+            -- Auto-starter below 3.5 RPS
+            local start = (rps < 3.5)
+            local sc_c = sc_off and 0.0 or 1.0
+
+            if start then
+              air_cmd = 0.85
+              fuel_cmd = sc_off and 0.22 or 0.25
+              cl_cmd = 0.0
+            else
+              -- Closed-loop AFR tracker locking Stoich = 0.2 (works for both SC and NA!)
+              if c_fuel > 1e-7 and afr > 2.0 and afr < 60.0 then
+                local err = afr - tgt_afr
+                if fuel_cmd >= 0.995 and err > 0.05 then
+                  -- If fuel manifolds saturate at 100%, trim air down to protect Stoich 0.2!
+                  air_cmd = clamp(air_cmd - err * 0.004, 0.20, 1.0)
+                else
+                  air_cmd = clamp(air_cmd + 0.015, 0.20, 1.0)
+                  fuel_cmd = clamp(fuel_cmd + err * 0.006, 0.05, 1.0)
+                end
+              else
+                air_cmd = 1.0
+                fuel_cmd = sc_off and 0.25 or 0.55
+              end
+              -- Smoothly engage Medium Generator clutch once RPS > 5.5 (never stalls starter!)
+              if rps > 5.5 then
+                cl_cmd = clamp(cl_cmd + 0.012, 0.0, 1.0)
+              elseif rps < 4.0 then
+                cl_cmd = clamp(cl_cmd - 0.04, 0.0, 1.0)
+              end
+            end
+
+            output.setBool(1, start)
+            output.setNumber(1, air_cmd)
+            output.setNumber(2, fuel_cmd)
+            output.setNumber(3, cl_cmd)
+            output.setNumber(4, sc_c)
+            output.setNumber(5, 1.0)
+            output.setNumber(6, afr)
+            output.setNumber(7, c_temp)
+            output.setNumber(8, c_air * 1000.0)
+            output.setNumber(9, c_fuel * 1000.0)
+          end
+
+wires:
+  electric:
+    - [bat, gen_med, starter, rad, run_btn, sc_off_btn, disp_sw, disp_rps, disp_afr, disp_temp, log_air_cmd, log_fuel_cmd, log_clutch, log_cyl_air, log_cyl_fuel, log_fuel_l, log_bat]
+
+  links:
+    # Engine & Operator Controls -> ECU
+    - { from: cyl_1.composite_data, to: ecu_mc.cyl_comp }
+    - { from: crank_1.rps,          to: ecu_mc.rps_in }
+    - { from: run_btn.toggled,      to: ecu_mc.run_in }
+    - { from: sc_off_btn.toggled,   to: ecu_mc.sc_off_in }
+
+    # ECU -> Engine Actuators (Starter, Air, Dual Fuel, Gen Clutch, Supercharger Pump, Coolant Pump)
+    - { from: ecu_mc.starter,       to: starter.starter }
+    - { from: ecu_mc.air_out,       to: air_man.throttle }
+    - { from: ecu_mc.fuel_out,      to: fuel_man_1.throttle }
+    - { from: ecu_mc.fuel_out,      to: fuel_man_2.throttle }
+    - { from: ecu_mc.clutch_out,    to: clutch.clutch_pressure }
+    - { from: ecu_mc.sc_clutch,     to: sc_pump.clutch_pressure }
+    - { from: ecu_mc.cool_cl,       to: cool_pump.clutch_pressure }
+
+    # Radiator Fan & Display Backlights
+    - { from: run_btn.toggled,      to: rad.fan_on_off }
+    - { from: run_btn.toggled,      to: disp_sw.backlight }
+    - { from: run_btn.toggled,      to: disp_rps.backlight }
+    - { from: run_btn.toggled,      to: disp_afr.backlight }
+    - { from: run_btn.toggled,      to: disp_temp.backlight }
+
+    # Live Instrument Panel Readouts (Medium Generator SW, Engine RPS, AFR, Temp C)
+    - { from: gen_med.output,       to: disp_sw.value_to_display }
+    - { from: crank_1.rps,          to: disp_rps.value_to_display }
+    - { from: ecu_mc.afr_out,       to: disp_afr.value_to_display }
+    - { from: ecu_mc.temp_out,      to: disp_temp.value_to_display }
+
+    # External Telemetry Logger Dials
+    - { from: ecu_mc.air_out,       to: log_air_cmd.value_to_display }
+    - { from: ecu_mc.fuel_out,      to: log_fuel_cmd.value_to_display }
+    - { from: ecu_mc.clutch_out,    to: log_clutch.value_to_display }
+    - { from: ecu_mc.c_air_out,     to: log_cyl_air.value_to_display }
+    - { from: ecu_mc.c_fuel_out,    to: log_cyl_fuel.value_to_display }
+    - { from: fuel_tank.tank_content, to: log_fuel_l.value_to_display }
+    - { from: bat.charge,           to: log_bat.value_to_display }

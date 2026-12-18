@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stormworks-vehicle-studio.local/schemas/swvs_v1.schema.json",
+  "title": "Stormworks Vehicle Spec (SWVS v1)",
+  "description": "AI-friendly declarative specification for compiling and validating native Stormworks vehicle XML files.",
+  "type": "object",
+  "required": ["name"],
+  "properties": {
+    "swvs_version": {
+      "type": ["string", "integer", "number"],
+      "enum": ["1", "1.0", 1, 1.0],
+      "default": "1.0"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Vehicle display name."
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "editor_offset_y": {
+      "type": "number",
+      "default": 0.0,
+      "description": "Optional workbench vertical offset in meters."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "structures": {
+      "type": "array",
+      "description": "Shorthand volumetric macros (box/line/points) placed onto body 'main'.",
+      "items": { "$ref": "#/$defs/structureItem" }
+    },
+    "parts": {
+      "type": "array",
+      "description": "Shorthand part list for single-body vehicles (placed onto body 'main').",
+      "items": { "$ref": "#/$defs/partItem" }
+    },
+    "microprocessors": {
+      "type": "array",
+      "description": "Shorthand microprocessor list for single-body vehicles (placed onto body 'main').",
+      "items": { "$ref": "#/$defs/mcPartItem" }
+    },
+    "bodies": {
+      "type": "array",
+      "description": "Multi-body list (required for pivots, turrets, hinges, sliders, doors).",
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "unique_id": { "type": "integer", "minimum": 1 },
+          "parent": { "type": ["string", "null"] },
+          "structures": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/structureItem" }
+          },
+          "parts": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/partItem" }
+          },
+          "microprocessors": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/mcPartItem" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "wires": {
+      "type": "object",
+      "properties": {
+        "electric": {
+          "type": "array",
+          "description": "List of part IDs (or lists of part IDs / {from,to} dicts) daisy-chained with electric wires.",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "array", "items": { "type": "string" } },
+              {
+                "type": "object",
+                "required": ["from", "to"],
+                "properties": {
+                  "from": { "type": "string" },
+                  "to": { "type": "string" }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "links": {
+          "type": "array",
+          "description": "Typed logic/composite/video/audio/electric/ammo links.",
+          "items": {
+            "type": "object",
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "type": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "type": "integer", "minimum": 0, "maximum": 8 }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "raw_links": {
+          "type": "array",
+          "description": "Raw voxel-to-voxel links emitted by import-xml round-trips.",
+          "items": {
+            "type": "object",
+            "required": ["from_voxel", "to_voxel"],
+            "properties": {
+              "from_voxel": { "$ref": "#/$defs/vec3i" },
+              "to_voxel": { "$ref": "#/$defs/vec3i" },
+              "type": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "type": "integer", "minimum": 0, "maximum": 8 }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "vec3i": {
+      "type": "array",
+      "items": { "type": "integer" },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "dirSpec": {
+      "oneOf": [
+        { "type": "string" },
+        { "$ref": "#/$defs/vec3i" }
+      ]
+    },
+    "structureItem": {
+      "type": "object",
+      "properties": {
+        "kind": { "type": "string", "enum": ["box", "line", "points"] },
+        "type": { "type": "string", "enum": ["box", "line", "points"] },
+        "part": { "type": "string", "default": "01_block" },
+        "from": { "$ref": "#/$defs/vec3i" },
+        "to": { "$ref": "#/$defs/vec3i" },
+        "hollow": { "type": "boolean" },
+        "walls": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["left", "right", "bottom", "top", "back", "front"] }
+        },
+        "exclude": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/vec3i" }
+        },
+        "exclude_boxes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/vec3i" },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "step": { "type": "integer", "minimum": 1 },
+        "auto_orient": { "type": "boolean" },
+        "id_prefix": { "type": "string" },
+        "points": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/vec3i" }
+        },
+        "mirror_x": { "type": "boolean" },
+        "color": { "type": "string", "pattern": "^#?[0-9a-fA-F]{6}$" },
+        "props": { "type": "object", "additionalProperties": true },
+        "facing": { "$ref": "#/$defs/dirSpec" },
+        "up": { "$ref": "#/$defs/dirSpec" },
+        "local_x": { "$ref": "#/$defs/dirSpec" },
+        "local_y": { "$ref": "#/$defs/dirSpec" },
+        "local_z": { "$ref": "#/$defs/dirSpec" },
+        "rot": { "$ref": "#/$defs/vec3i" },
+        "r": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "integer" }, "minItems": 9, "maxItems": 9 }
+          ]
+        },
+        "t": { "type": "integer", "minimum": 0, "maximum": 7 }
+      },
+      "additionalProperties": false
+    },
+    "mcPort": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "label": { "type": "string" },
+        "dir": { "type": "string", "enum": ["in", "out", "input", "output"] },
+        "mode": { "type": ["string", "integer"] },
+        "type": { "type": ["string", "integer"] },
+        "channel": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "x": { "type": "integer", "minimum": 0 },
+        "z": { "type": "integer", "minimum": 0 },
+        "copy_nums": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 32 } },
+        "copy_bools": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 1, "maximum": 32 } },
+        "description": { "type": "string" }
+      }
+    },
+    "mcSpec": {
+      "type": "object",
+      "properties": {
+        "import_xml": { "type": "string" },
+        "raw_xml": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "length": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "lua": { "type": "string" },
+        "lua_file": { "type": "string" },
+        "ports": { "type": "array", "items": { "$ref": "#/$defs/mcPort" } }
+      }
+    },
+    "mcPartItem": {
+      "type": "object",
+      "required": ["pos"],
+      "properties": {
+        "id": { "type": "string" },
+        "pos": { "$ref": "#/$defs/vec3i" },
+        "import_xml": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "width": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "length": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "lua": { "type": "string" },
+        "lua_file": { "type": "string" },
+        "ports": { "type": "array", "items": { "$ref": "#/$defs/mcPort" } },
+        "color": { "type": "string", "pattern": "^#?[0-9a-fA-F]{6}$" },
+        "facing": { "$ref": "#/$defs/dirSpec" },
+        "up": { "$ref": "#/$defs/dirSpec" },
+        "local_x": { "$ref": "#/$defs/dirSpec" },
+        "local_y": { "$ref": "#/$defs/dirSpec" },
+        "local_z": { "$ref": "#/$defs/dirSpec" },
+        "rot": { "$ref": "#/$defs/vec3i" },
+        "r": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "integer" }, "minItems": 9, "maxItems": 9 }
+          ]
+        },
+        "t": { "type": "integer", "minimum": 0, "maximum": 7 }
+      }
+    },
+    "partItem": {
+      "type": "object",
+      "required": ["part", "pos"],
+      "properties": {
+        "id": { "type": "string" },
+        "part": { "type": "string", "description": "Stormworks definition stem (e.g. '01_block', 'modular_engine_crankshaft')." },
+        "pos": { "$ref": "#/$defs/vec3i" },
+        "mirror_x": { "type": "boolean" },
+        "color": { "type": "string", "pattern": "^#?[0-9a-fA-F]{6}$" },
+        "props": { "type": "object", "additionalProperties": true },
+        "mc": { "$ref": "#/$defs/mcSpec" },
+        "facing": { "$ref": "#/$defs/dirSpec" },
+        "up": { "$ref": "#/$defs/dirSpec" },
+        "local_x": { "$ref": "#/$defs/dirSpec" },
+        "local_y": { "$ref": "#/$defs/dirSpec" },
+        "local_z": { "$ref": "#/$defs/dirSpec" },
+        "rot": { "$ref": "#/$defs/vec3i" },
+        "r": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "integer" }, "minItems": 9, "maxItems": 9 }
+          ]
+        },
+        "t": { "type": "integer", "minimum": 0, "maximum": 7 }
+      },
+      "additionalProperties": false
+    }
+  }
+}

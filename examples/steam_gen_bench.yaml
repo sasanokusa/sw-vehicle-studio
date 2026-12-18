@@ -1,0 +1,316 @@
+swvs_version: "1.0"
+name: "SWVS Steam GenBench"
+description: "Coal Firebox -> Boiler -> 2x Phase-Offset Small Steam Pistons (0.0 & 0.25) -> 3:1 / 1:1 Gearbox -> Medium Generator + Condenser & Closed Water Loop."
+editor_offset_y: 0.25
+
+bodies:
+  - id: main
+    unique_id: 1
+    structures:
+      # Heavy base skid plate (17x1x18, X=-8..8, Z=-6..11, Y=0)
+      - kind: box
+        part: 01_block_weight
+        from: [-8, 0, -6]
+        to: [8, 0, 11]
+        color: "334155"
+
+      # Crankshaft pedestal under piston_1, piston_2, and gb_steam (Y=1)
+      - kind: box
+        part: 01_block
+        from: [-1, 1, 6]
+        to: [-1, 1, 8]
+        color: "475569"
+
+      # Condensate return pump support pillar
+      - kind: box
+        part: 01_block
+        from: [-3, 1, -4]
+        to: [-3, 2, -4]
+        color: "475569"
+
+      # Front operator instrument console wall (Z=-6, Y=1)
+      - kind: box
+        part: 01_block
+        from: [-5, 1, -6]
+        to: [5, 1, -6]
+        color: "1e293b"
+
+      # Side pedestal for Condenser Temp display
+      - kind: box
+        part: 01_block
+        from: [5, 1, -5]
+        to: [5, 1, -4]
+        color: "1e293b"
+
+    parts:
+      # 1. Heat Source (Coal Firebox + Full Top-Mounted Coal Hopper), Boiler, Condenser & Electric Radiator
+      - { id: firebox,     part: steam_coal_firebox,      pos: [7, 2, 0],  local_y: "+y", local_z: "+z" }
+      - { id: coal_hopper, part: steam_coal_hopper,       pos: [7, 5, 0],  local_y: "+y", local_z: "+z" }
+      - { id: boiler,      part: steam_boiler,            pos: [-1, 3, 0], local_y: "+y", local_z: "+z" }
+      - { id: cond,     part: steam_condenser,         pos: [-5, 3, 2], local_x: "-x", local_y: "+y", local_z: "-z" }
+      - { id: cond_rad, part: fluid_radiator_electric, pos: [-8, 2, 2], local_x: "-y", local_y: "+x", local_z: "+z" }
+
+      # 2. Firebox Air Control Valve + Air Filter & Exhaust Smokestack (X=5, Y=3..6; valve body faces -X clear of coal hopper)
+      - { id: p_fb_air,  part: trans_angle,          pos: [5, 3, -1], local_x: "-x", local_y: "+y" }
+      - { id: air_valve, part: fluid_valve_variable, pos: [5, 5, -1], local_x: "+x", local_y: "-y", local_z: "-z" }
+      - { id: fb_air,    part: air_filter,           pos: [5, 6, -1], local_y: "+y", local_z: "+z" }
+
+      - { id: p_fb_exh1, part: trans_angle,          pos: [5, 3, 1],  local_x: "-x", local_y: "+y" }
+      - { id: p_fb_exh2, part: trans_straight,       pos: [5, 4, 1],  local_x: "+y", local_y: "-x" }
+      - { id: fb_exh,    part: fluid_exhaust,        pos: [5, 5, 1],  local_y: "+y", local_z: "+z" }
+
+      # 3. Firebox <-> Boiler Coolant Circulation Loop
+      # Hot Out (Z=+1): firebox.Coolant Out (6,1,1)-X -> fb_cool_pump -> boiler.Coolant B (-1,5,1)+Y
+      - { id: fb_cool_pump, part: water_pump,     pos: [4, 1, 1],  local_x: "-x", local_y: "+y", local_z: "-z" }
+      - { id: p_hot_1,      part: trans_angle,    pos: [2, 1, 1],  local_x: "-x", local_y: "+y" }
+      - { id: p_hot_2,      part: trans_straight, pos: [2, 2, 1],  local_x: "+y", local_y: "-x" }
+      - { id: p_hot_3,      part: trans_straight, pos: [2, 3, 1],  local_x: "+y", local_y: "-x" }
+      - { id: p_hot_4,      part: trans_straight, pos: [2, 4, 1],  local_x: "+y", local_y: "-x" }
+      - { id: p_hot_5,      part: trans_straight, pos: [2, 5, 1],  local_x: "+y", local_y: "-x" }
+      - { id: p_hot_6,      part: trans_angle,    pos: [2, 6, 1],  local_x: "+y", local_y: "-x" }
+      - { id: p_hot_7,      part: trans_straight, pos: [1, 6, 1],  local_x: "+x", local_y: "+y" }
+      - { id: p_hot_8,      part: trans_straight, pos: [0, 6, 1],  local_x: "+x", local_y: "+y" }
+      - { id: p_hot_9,      part: trans_angle,    pos: [-1, 6, 1], local_x: "-x", local_y: "-y" }
+
+      # Cool Return (Z=-1): boiler.Coolant A (-1,5,-1)+Y -> firebox.Coolant In (6,1,-1)-X
+      - { id: p_ret_1,  part: trans_angle,    pos: [-1, 6, -1], local_x: "+y", local_y: "+x" }
+      - { id: p_ret_2,  part: trans_straight, pos: [0, 6, -1],  local_x: "+x", local_y: "+y" }
+      - { id: p_ret_3,  part: trans_straight, pos: [1, 6, -1],  local_x: "+x", local_y: "+y" }
+      - { id: p_ret_4,  part: trans_angle,    pos: [2, 6, -1],  local_x: "+x", local_y: "-y" }
+      - { id: p_ret_5,  part: trans_straight, pos: [2, 5, -1],  local_x: "+y", local_y: "-x" }
+      - { id: p_ret_6,  part: trans_straight, pos: [2, 4, -1],  local_x: "+y", local_y: "-x" }
+      - { id: p_ret_7,  part: trans_straight, pos: [2, 3, -1],  local_x: "+y", local_y: "-x" }
+      - { id: p_ret_8,  part: trans_straight, pos: [2, 2, -1],  local_x: "+y", local_y: "-x" }
+      - { id: p_ret_9,  part: trans_angle,    pos: [2, 1, -1],  local_x: "-y", local_y: "+x" }
+      - { id: p_ret_10, part: trans_straight, pos: [3, 1, -1],  local_x: "+x", local_y: "+y" }
+      - { id: p_ret_11, part: trans_straight, pos: [4, 1, -1],  local_x: "+x", local_y: "+y" }
+      - { id: p_ret_12, part: trans_straight, pos: [5, 1, -1],  local_x: "+x", local_y: "+y" }
+
+      # 4. Dual Small Steam Pistons (90 deg crank offset) -> 3:1 / 1:1 Overdrive Gearbox -> Medium Generator
+      - id: piston_1
+        part: steam_piston
+        pos: [-1, 2, 6]
+        local_y: "+y"
+        local_z: "+z"
+        props: { starting_rotation: "0.0" }
+
+      - id: piston_2
+        part: steam_piston
+        pos: [-1, 2, 7]
+        local_y: "+y"
+        local_z: "+z"
+        props: { starting_rotation: "0.25" }
+
+      # Arrow (+local_y = -Z) points TOWARD pistons -> Overdrive! OFF = 3:1 (enum 7), ON = 1:1 (enum 1)
+      - id: gb_steam
+        part: modular_engine_gearbox_1x1
+        pos: [-1, 2, 8]
+        local_x: "+x"
+        local_y: "-z"
+        local_z: "+y"
+        props:
+          gear_ratio_1: "7"
+          gear_ratio_2: "1"
+
+      # Medium Generator RPS port at (-1,2,9)-Z directly mates gb_steam (-1,2,8)+Z
+      - id: gen_med
+        part: generator_medium
+        pos: [-1, 2, 10]
+        local_x: "+x"
+        local_y: "+z"
+        local_z: "-y"
+
+      # 5. Live Steam Supply Manifold (boiler.Steam Out (-1,3,3)+Z -> Pressure Sensor + ALL 4 Piston Steam In ports)
+      - { id: p_stm_t0,    part: trans_t,        pos: [-1, 3, 4], local_x: "-y", local_y: "+z" }
+      - { id: steam_press, part: fluid_pressure, pos: [-1, 4, 4], local_y: "+y", local_z: "+z" }
+      - { id: p_stm_1,     part: trans_angle,    pos: [-1, 3, 5], local_x: "+z", local_y: "+x" }
+      - { id: p_stm_2,     part: trans_angle,    pos: [0, 3, 5],  local_x: "+x", local_y: "+y" }
+      - { id: p_stm_3,     part: trans_straight, pos: [0, 4, 5],  local_x: "+y", local_y: "-x" }
+      - { id: p_stm_t1,    part: trans_t,        pos: [0, 5, 5],  local_x: "-z", local_y: "+y" }
+      - { id: p_stm_lo1,   part: trans_t,        pos: [0, 5, 6],  local_x: "+x", local_y: "+z" }
+      - { id: p_stm_lo2,   part: trans_angle,    pos: [0, 5, 7],  local_x: "+z", local_y: "-x" }
+      - { id: p_stm_up0,   part: trans_straight, pos: [0, 6, 5],  local_x: "+y", local_y: "-x" }
+      - { id: p_stm_up1,   part: trans_angle,    pos: [0, 7, 5],  local_x: "+y", local_y: "+z" }
+      - { id: p_stm_up2,   part: trans_t,        pos: [0, 7, 6],  local_x: "+x", local_y: "+z" }
+      - { id: p_stm_up3,   part: trans_angle,    pos: [0, 7, 7],  local_x: "+z", local_y: "-x" }
+
+      # 6. Exhaust Steam Manifold (ALL 4 Piston Steam Out ports -> cond.Steam In (-5,3,4)+Z)
+      - { id: p_exh_up2, part: trans_angle,    pos: [-2, 7, 7], local_x: "-x", local_y: "-z" }
+      - { id: p_exh_up1, part: trans_t,        pos: [-2, 7, 6], local_x: "-x", local_y: "+z" }
+      - { id: p_exh_up0, part: trans_angle,    pos: [-2, 7, 5], local_x: "-z", local_y: "-y" }
+      - { id: p_exh_dn0, part: trans_straight, pos: [-2, 6, 5], local_x: "+y", local_y: "-x" }
+      - { id: p_exh_lo2, part: trans_angle,    pos: [-2, 5, 7], local_x: "-x", local_y: "-z" }
+      - { id: p_exh_lo1, part: trans_t,        pos: [-2, 5, 6], local_x: "-x", local_y: "+z" }
+      - { id: p_exh_mrg, part: trans_t,        pos: [-2, 5, 5], local_x: "-z", local_y: "+y" }
+      - { id: p_exh_c1,  part: trans_angle,    pos: [-2, 4, 5], local_x: "-y", local_y: "-x" }
+      - { id: p_exh_c2,  part: trans_straight, pos: [-3, 4, 5], local_x: "+x", local_y: "+y" }
+      - { id: p_exh_c3,  part: trans_straight, pos: [-4, 4, 5], local_x: "+x", local_y: "+y" }
+      - { id: p_exh_c4,  part: trans_angle,    pos: [-5, 4, 5], local_x: "-x", local_y: "-y" }
+      - { id: p_exh_c5,  part: trans_angle,    pos: [-5, 3, 5], local_x: "-y", local_y: "-z" }
+
+      # 7. Closed Condensate Water Return (cond.Water Out (-5,3,0)-Z -> ret_water_pump -> boiler.Water In (-1,3,-3)-Z)
+      - { id: p_wat_1,        part: trans_straight, pos: [-5, 3, -1], local_x: "+z", local_y: "+y" }
+      - { id: p_wat_2,        part: trans_straight, pos: [-5, 3, -2], local_x: "+z", local_y: "+y" }
+      - { id: p_wat_3,        part: trans_straight, pos: [-5, 3, -3], local_x: "+z", local_y: "+y" }
+      - { id: p_wat_4,        part: trans_angle,    pos: [-5, 3, -4], local_x: "-z", local_y: "+x" }
+      - { id: ret_water_pump, part: water_pump,     pos: [-3, 3, -4], local_x: "+x", local_y: "+y", local_z: "+z" }
+      - { id: p_wat_5,        part: trans_angle,    pos: [-1, 3, -4], local_x: "+x", local_y: "+z" }
+
+      # 8. Condenser Electric Radiator Cooling Loop
+      # Hot side (Z=3): cond.Coolant A (-5,5,3)+Y -> cond_cool_pump -> cond_rad.Fluid B (-8,3,3)+X
+      - { id: p_cc_1,         part: trans_straight, pos: [-5, 6, 3], local_x: "+y", local_y: "-x" }
+      - { id: p_cc_2,         part: trans_angle,    pos: [-5, 7, 3], local_x: "+y", local_y: "-x" }
+      - { id: p_cc_3,         part: trans_straight, pos: [-6, 7, 3], local_x: "+x", local_y: "+y" }
+      - { id: p_cc_4,         part: trans_angle,    pos: [-7, 7, 3], local_x: "-x", local_y: "-y" }
+      - { id: cond_cool_pump, part: water_pump,     pos: [-7, 5, 3], local_x: "-y", local_y: "+x", local_z: "+z" }
+      - { id: p_cc_5,         part: trans_angle,    pos: [-7, 3, 3], local_x: "-y", local_y: "-x" }
+
+      # Cold return (Z=1): cond_rad.Fluid A (-8,3,1)+X -> cond.Coolant B (-5,5,1)+Y
+      - { id: p_cr_1, part: trans_angle,    pos: [-7, 3, 1], local_x: "+x", local_y: "+y" }
+      - { id: p_cr_2, part: trans_straight, pos: [-7, 4, 1], local_x: "+y", local_y: "-x" }
+      - { id: p_cr_3, part: trans_straight, pos: [-7, 5, 1], local_x: "+y", local_y: "-x" }
+      - { id: p_cr_4, part: trans_angle,    pos: [-7, 6, 1], local_x: "+y", local_y: "+x" }
+      - { id: p_cr_5, part: trans_straight, pos: [-6, 6, 1], local_x: "+x", local_y: "+y" }
+      - { id: p_cr_6, part: trans_angle,    pos: [-5, 6, 1], local_x: "+x", local_y: "-y" }
+
+      # 9. Battery & Operator Console (Z=-6)
+      - { id: bat, part: battery_medium, pos: [3, 1, 6], local_y: "+y", local_z: "+z" }
+
+      - id: run_btn
+        part: button_toggle
+        pos: [-5, 2, -6]
+        local_y: "+y"
+        local_z: "-z"
+        props: { custom_name: "IGNITE / RUN" }
+
+      - id: gear_1_1_btn
+        part: button_toggle
+        pos: [-3, 2, -6]
+        local_y: "+y"
+        local_z: "-z"
+        props: { custom_name: "GEAR 1:1 (Default 3:1)" }
+
+      - id: disp_sw
+        part: digital_display
+        pos: [-1, 2, -6]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Medium Gen [SW]", decimal_point_pos: "3" }
+
+      - id: disp_rps
+        part: digital_display
+        pos: [1, 2, -6]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Piston RPS", decimal_point_pos: "3" }
+
+      - id: disp_press
+        part: digital_display
+        pos: [3, 2, -6]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Steam Press [bar]", decimal_point_pos: "3" }
+
+      - id: disp_btemp
+        part: digital_display
+        pos: [5, 2, -6]
+        local_x: "+z"
+        local_y: "+y"
+        local_z: "-x"
+        props: { custom_name: "Boiler Temp [C]", decimal_point_pos: "3" }
+
+      - id: disp_ctemp
+        part: digital_display
+        pos: [5, 2, -4]
+        local_y: "+y"
+        local_z: "+z"
+        props: { custom_name: "Condenser Temp [C]", decimal_point_pos: "3" }
+
+      # External Telemetry Logger Tag + Internal Calibration Dials (X=7 rail, 10 Hz auto-logged!)
+      - id: log_tag
+        part: sign_na
+        pos: [7, 1, 4]
+        local_y: "+y"
+        local_z: "+z"
+        props: { custom_name: "SWVS_LOG:steam_gen_bench:10" }
+      - { id: log_fb_temp,    part: dial, pos: [7, 1,  5], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:FB_TEMP" } }
+      - { id: log_coal,       part: dial, pos: [7, 1,  6], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:COAL" } }
+      - { id: log_boiler_vol, part: dial, pos: [7, 1,  7], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:BOILER_VOL" } }
+      - { id: log_cond_vol,   part: dial, pos: [7, 1,  8], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:COND_VOL" } }
+      - { id: log_air_valve,  part: dial, pos: [7, 1,  9], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:AIR_VALVE" } }
+      - { id: log_bat,        part: dial, pos: [7, 1, 10], local_y: "+y", local_z: "+z", props: { custom_name: "LOG:BAT" } }
+
+    microprocessors:
+      - id: steam_ecu
+        name: "Steam Boiler Thermostat ECU"
+        description: "Safe boiler temperature/pressure governor (clamps <8.0 bar / <155C), firebox air valve, coolant pump & condenser loop."
+        pos: [3, 1, 9]
+        local_x: "+x"
+        local_z: "+z"
+        width: 3
+        length: 3
+        ports:
+          - { name: run_in,      dir: in,  type: bool,   channel: 1 }
+          - { name: btemp_in,    dir: in,  type: number, channel: 1 }
+          - { name: press_in,    dir: in,  type: number, channel: 2 }
+          - { name: ignite_out,  dir: out, type: bool,   channel: 1 }
+          - { name: fbpump_out,  dir: out, type: bool,   channel: 2 }
+          - { name: aux_on_out,  dir: out, type: bool,   channel: 3 }
+          - { name: air_val_out, dir: out, type: number, channel: 1 }
+        lua: |
+          local function clamp(x, a, b) return x < a and a or (x > b and b or x) end
+          function onTick()
+            local run = input.getBool(1)
+            local bt = input.getNumber(1)
+            local pr = input.getNumber(2)
+            local safe_heat = run and (bt < 155.0) and (pr < 8.0)
+            local air_v = 0.0
+            if run then
+              local a_t = clamp((155.0 - bt) / 25.0, 0.0, 1.0)
+              local a_p = clamp((8.0 - pr) / 1.5, 0.0, 1.0)
+              air_v = (a_t < a_p) and a_t or a_p
+            end
+            output.setBool(1, safe_heat)
+            output.setBool(2, safe_heat)
+            output.setBool(3, run or bt > 45.0)
+            output.setNumber(1, air_v)
+          end
+
+wires:
+  electric:
+    - [bat, gen_med, fb_cool_pump, ret_water_pump, cond_cool_pump, cond_rad, air_valve, gb_steam, run_btn, gear_1_1_btn, disp_sw, disp_rps, disp_press, disp_btemp, disp_ctemp, log_fb_temp, log_coal, log_boiler_vol, log_cond_vol, log_air_valve, log_bat]
+
+  links:
+    - { from: run_btn.toggled,      to: steam_ecu.run_in }
+    - { from: boiler.temperature,   to: steam_ecu.btemp_in }
+    - { from: steam_press.pressure, to: steam_ecu.press_in }
+    - { from: gear_1_1_btn.toggled, to: gb_steam.gear_switch }
+
+    - { from: steam_ecu.ignite_out,  to: firebox.ignition }
+    - { from: steam_ecu.fbpump_out,  to: fb_cool_pump.on_off }
+    - { from: steam_ecu.aux_on_out,  to: ret_water_pump.on_off }
+    - { from: steam_ecu.aux_on_out,  to: cond_cool_pump.on_off }
+    - { from: steam_ecu.aux_on_out,  to: cond_rad.fan_on_off }
+    - { from: steam_ecu.air_val_out, to: air_valve.valve_control }
+
+    - { from: run_btn.toggled,      to: disp_sw.backlight }
+    - { from: run_btn.toggled,      to: disp_rps.backlight }
+    - { from: run_btn.toggled,      to: disp_press.backlight }
+    - { from: run_btn.toggled,      to: disp_btemp.backlight }
+    - { from: run_btn.toggled,      to: disp_ctemp.backlight }
+
+    - { from: gen_med.output,       to: disp_sw.value_to_display }
+    - { from: piston_1.rps,         to: disp_rps.value_to_display }
+    - { from: steam_press.pressure, to: disp_press.value_to_display }
+    - { from: boiler.temperature,   to: disp_btemp.value_to_display }
+    - { from: cond.temperature,     to: disp_ctemp.value_to_display }
+
+    - { from: firebox.temperature,   to: log_fb_temp.value_to_display }
+    - { from: firebox.coal_level,    to: log_coal.value_to_display }
+    - { from: boiler.fluid_volume,   to: log_boiler_vol.value_to_display }
+    - { from: cond.fluid_volume,     to: log_cond_vol.value_to_display }
+    - { from: steam_ecu.air_val_out, to: log_air_valve.value_to_display }
+    - { from: bat.charge,            to: log_bat.value_to_display }

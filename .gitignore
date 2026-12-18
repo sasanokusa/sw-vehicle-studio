@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Generated preview outputs and telemetry logs
+logs/
+examples/out_*/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

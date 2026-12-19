@@ -440,6 +440,16 @@ def validate_vehicle(model: VehicleModel, catalog: DefinitionCatalog) -> Validat
             connected = True
         port_connected[idx_pp] = connected
 
+        # Check if a universal pipe (trans_*) has an open dead-end port facing no matching neighbor!
+        if not connected and pp.part.def_id.startswith("trans_"):
+            rep.diagnostics.append(Diagnostic(
+                "WARNING", "OPEN_PIPE_PORT",
+                f"Universal pipe {pp.part.part_id} ({pp.part.def_id}) at {pp.pos} has an open dead-end port facing {pp.normal} toward {adj_pos}.",
+                [pp.pos, adj_pos],
+                "Verify pipe rotation (`r`), connect the open face to an adjacent pipe/port, or replace with a fitting having fewer openings.",
+                "piping",
+            ))
+
         # Check if an unconnected engine/tank port is blocked by a solid non-port block!
         if not connected and not pp.part.def_id.startswith("trans_") and adj_pos in occ:
             blockers = [bp for bp in occ[adj_pos] if bp.body_id == pp.body_id and bp.part_id != pp.part.part_id]
@@ -1066,6 +1076,14 @@ def validate_vehicle(model: VehicleModel, catalog: DefinitionCatalog) -> Validat
                 f"Multibody parent {p.part_id} ({p.def_id}) and child {matched_child.part_id} ({matched_child.def_id}) are on the SAME body {p.body_id!r}! Joint will be frozen.",
                 [p.pos, matched_child.pos],
                 "Move the child component and everything attached to it into a separate entry under `bodies:`.",
+                "multibody",
+            ))
+        elif matched_child.r != p.r or matched_child.t != p.t:
+            rep.diagnostics.append(Diagnostic(
+                "ERROR", "MULTIBODY_ORIENTATION_MISMATCH",
+                f"Multibody parent {p.part_id} ({p.def_id}, r={p.r}, t={p.t}) and child {matched_child.part_id} ({matched_child.def_id}, r={matched_child.r}, t={matched_child.t}) have mismatched orientations! Joint will fail or bind in Stormworks.",
+                [p.pos, matched_child.pos],
+                "Match the child part's orientation (`r` and `t`) to its parent part.",
                 "multibody",
             ))
 

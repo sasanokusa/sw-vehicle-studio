@@ -28,7 +28,7 @@ from swstudio import (
     validate_vehicle,
 )
 from swstudio.cli import main as cli_main
-from swstudio.orientation import apply_rt, mirror_x_transform, r_from_axes, validate_r
+from swstudio.orientation import SW_XML_OMITTED_R, apply_rt, mirror_x_transform, r_from_axes, validate_r
 
 
 class TestNonBundlingAndLocator(unittest.TestCase):
@@ -84,6 +84,49 @@ class TestOrientationAndCatalog(unittest.TestCase):
         # wheel_advanced_3 should include both hub and resolved _m.mesh rubber tire (>3000 tris)
         md_whl = self.cat.get_mesh("wheel_advanced_3")
         self.assertGreater(len(md_whl.indices) // 3, 2000)
+
+    def test_omitted_surface_orientation_and_pivot_constraint_axis(self) -> None:
+        # Stormworks omits orientation="0" (+X) on train_wheels_piston_large's 4 fluid ports
+        pd_piston = self.cat.get("train_wheels_piston_large")
+        fluid_surfs = [s for s in pd_piston.surfaces if s.trans_type == 2]
+        self.assertEqual(len(fluid_surfs), 4, f"Expected 4 fluid surfaces on train_wheels_piston_large, got {fluid_surfs}")
+        self.assertTrue(all(s.orientation == 0 for s in fluid_surfs))
+
+        # Multibody pivot constraint axes: Pivot is a hinge around local Z (2), Compact Pivot (Power) is a turntable around local Y (1)
+        pd_piv = self.cat.get("multibody_pivot_a")
+        self.assertEqual(pd_piv.constraint_axis, 2)
+        pd_cp = self.cat.get("multibody_compact_pivot_torque_a")
+        self.assertEqual(pd_cp.constraint_axis, 1)
+        # Also confirm omitted orientation="0" (+X) weld face is parsed on Compact Pivot (Power)
+        self.assertIn(0, {s.orientation for s in pd_cp.surfaces})
+
+    def test_import_omitted_r_uses_stormworks_default_matrix(self) -> None:
+        # Native Stormworks XML omits `r` ONLY when r == SW_XML_OMITTED_R = (0,0,1,-1,0,0,0,-1,0), NOT identity!
+        xml_text = """<?xml version="1.0" encoding="UTF-8"?>
+<vehicle data_version="3" bodies_id="2">
+  <bodies>
+    <body unique_id="1">
+      <components>
+        <c d="trans_angle"><o sc="2"><vp x="0" y="0" z="0" /></o></c>
+        <c d="water_pump_large"><o sc="6" max_force_scale="1"><vp x="5" y="0" z="0" /></o></c>
+      </components>
+    </body>
+  </bodies>
+</vehicle>
+"""
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "omitted_r.xml"
+            p.write_text(xml_text, encoding="utf-8")
+            m = import_from_xml(p, self.cat)
+            parts = m.all_parts()
+            self.assertEqual(len(parts), 2)
+            self.assertEqual(parts[0].r, SW_XML_OMITTED_R)
+            self.assertEqual(parts[1].r, SW_XML_OMITTED_R)
+            # Re-compiling MUST emit explicit `r` (even for IDENTITY_R parts)
+            out_p = Path(td) / "recompiled.xml"
+            parts[0].r = (1, 0, 0, 0, 1, 0, 0, 0, 1)
+            xml_out = compile_to_xml(m, self.cat, out_p)
+            self.assertIn('r="1,0,0,0,1,0,0,0,1"', xml_out)
 
 
 class TestWorkingVehicleAndRoundTrip(unittest.TestCase):
@@ -266,6 +309,38 @@ class TestBrokenMultiblockDiagnostics(unittest.TestCase):
             self.assertIn("LIGHT_BEAM_BLOCKED", codes)
             self.assertIn("PART_MOUNT_UNATTACHED", codes)
             self.assertIn("WHEEL_SUSPENSION_AXIS_MISORIENTED", codes)
+
+    def test_open_pipe_port_and_multibody_orientation_mismatch(self) -> None:
+        spec_dict = {
+            "swvs_version": "1.0",
+            "name": "Open Pipe & Mismatched Pivot",
+            "bodies": [
+                {
+                    "id": "main",
+                    "unique_id": 1,
+                    "parts": [
+                        {"id": "stub", "part": "trans_angle", "pos": [0, 0, 0]},
+                        {"id": "piv_a", "part": "multibody_compact_pivot_torque_a", "pos": [3, 0, 0], "local_x": "+x", "local_y": "+y"},
+                    ],
+                },
+                {
+                    "id": "sub",
+                    "unique_id": 2,
+                    "parts": [
+                        # Same position as voxel_location_child (3,1,0), but rotated 90 deg -> MULTIBODY_ORIENTATION_MISMATCH
+                        {"id": "piv_b", "part": "multibody_compact_pivot_torque_b", "pos": [3, 1, 0], "local_x": "+z", "local_y": "+y"},
+                    ],
+                },
+            ],
+        }
+        with tempfile.TemporaryDirectory() as td:
+            sp = Path(td) / "pipe_piv.json"
+            sp.write_text(json.dumps(spec_dict), encoding="utf-8")
+            m = load_swvs(sp, self.cat, validate_schema=True)
+            rep = validate_vehicle(m, self.cat)
+            codes = {d.code for d in rep.diagnostics}
+            self.assertIn("OPEN_PIPE_PORT", codes)
+            self.assertIn("MULTIBODY_ORIENTATION_MISMATCH", codes)
 
 
 class TestPreviewsAndCLI(unittest.TestCase):

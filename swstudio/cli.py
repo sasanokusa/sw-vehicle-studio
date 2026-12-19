@@ -112,6 +112,8 @@ def _cmd_catalog_info(args: argparse.Namespace) -> int:
         "solid_voxels": [list(v.pos) for v in pd.voxels if (v.flags & 1) != 0],
         "child_name": pd.child_name or None,
         "voxel_location_child": list(pd.voxel_location_child) if pd.voxel_location_child else None,
+        "constraint_axis": pd.constraint_axis,
+        "constraint_axis_local": ["+X", "+Y", "+Z"][pd.constraint_axis] if pd.constraint_axis in (0, 1, 2) else None,
         "weapon_type": pd.weapon_type,
         "weapon_class": pd.weapon_class,
         "light_type": pd.light_type,
@@ -171,7 +173,8 @@ def _cmd_catalog_info(args: argparse.Namespace) -> int:
     if pd.tooltip:
         print(f"  Tooltip: {pd.tooltip}")
     if pd.child_name:
-        print(f"  Multibody child: {pd.child_name} at local {pd.voxel_location_child}")
+        axis_str = f" | rotation/constraint axis = local {info['constraint_axis_local']} (constraint_axis={pd.constraint_axis})" if pd.constraint_axis is not None else ""
+        print(f"  Multibody child: {pd.child_name} at local {pd.voxel_location_child}{axis_str}")
     if pd.weapon_type:
         print(f"  Weapon: type={pd.weapon_type}, class={pd.weapon_class}, barrel_len={pd.weapon_barrel_length}")
     if pd.light_forward:

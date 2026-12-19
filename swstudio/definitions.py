@@ -110,6 +110,8 @@ class PartDefinition:
     light_type: int = 0
     light_forward: Optional[Vec3i] = None
     wheel_radius: float = 0.0
+    constraint_type: int = 0
+    constraint_axis: Optional[int] = None  # 0=local X, 1=local Y, 2=local Z (for part_type==7 pivots/hinges/sliders)
 
     @property
     def bbox(self) -> Tuple[Vec3i, Vec3i]:
@@ -175,13 +177,13 @@ def parse_definition_file(xml_path: Path) -> PartDefinition:
     if not voxels:
         voxels.append(VoxelDef((0, 0, 0), 1, 0))
 
-    # Surfaces
+    # Surfaces (Stormworks omits orientation="0" (+X) on many surfaces, e.g. train_wheels_piston_large fluid ports)
     surfaces: List[SurfaceDef] = []
     m_surf = re.search(r"<surfaces>(.*?)</surfaces>", raw, re.S)
     if m_surf:
         for ms in re.finditer(r"<surface\b([^>]*)>(.*?)</surface>", m_surf.group(1), re.S):
             sa = _parse_attrs(ms.group(1))
-            ori_s = sa.get("orientation", "")
+            ori_s = sa.get("orientation", "0")
             if not ori_s.isdigit():
                 continue
             surfaces.append(SurfaceDef(
@@ -271,6 +273,10 @@ def parse_definition_file(xml_path: Path) -> PartDefinition:
         light_fwd = _parse_vec_tag("light_forward") or _parse_vec_tag("light_position")
 
     wheel_radius = float(da.get("wheel_radius", 0.0)) if (part_type == 41 or def_id.startswith("wheel_")) else 0.0
+    constraint_type = int(float(da.get("constraint_type", 0))) if part_type == 7 else 0
+    constraint_axis: Optional[int] = None
+    if part_type == 7 and (da.get("child_name", "").strip() or "constraint_axis" in da):
+        constraint_axis = int(float(da.get("constraint_axis", 0)))
 
     # Tooltip
     m_tt = re.search(r"<tooltip_properties\b([^>]*)/>", raw)
@@ -307,6 +313,8 @@ def parse_definition_file(xml_path: Path) -> PartDefinition:
         light_type=light_type,
         light_forward=light_fwd,
         wheel_radius=wheel_radius,
+        constraint_type=constraint_type,
+        constraint_axis=constraint_axis,
     )
 
 

@@ -14,6 +14,7 @@ from .definitions import DefinitionCatalog, LOGIC_TYPE_NAMES, LogicNodeDef
 from .model import BodyData, LogicLink, MCPortSpec, MicroprocessorData, PlacedPart, VehicleModel
 from .orientation import (
     IDENTITY_R,
+    SW_XML_OMITTED_R,
     Mat3i,
     Vec3i,
     apply_rt,
@@ -765,6 +766,8 @@ def compile_to_xml(
                 c_attrs["t"] = str(p.t)
             c_el = ET.SubElement(comps_el, "c", c_attrs)
 
+            # Always emit explicit `r` even for IDENTITY_R: Stormworks loads an
+            # omitted `r` attribute as SW_XML_OMITTED_R (0,0,1,-1,0,0,0,-1,0), NOT identity!
             o_attrs: Dict[str, str] = {"r": format_r(p.r)}
             if p.color:
                 col = p.color.lstrip("#").lower()
@@ -864,7 +867,8 @@ def import_from_xml(xml_path: str | Path, catalog: DefinitionCatalog) -> Vehicle
             o = c.find("o")
             if o is None:
                 continue
-            r = tuple(int(x) for x in o.attrib.get("r", "1,0,0,0,1,0,0,0,1").split(","))
+            r_raw = o.attrib.get("r")
+            r = tuple(int(x) for x in r_raw.split(",")) if r_raw else SW_XML_OMITTED_R
             vp = o.find("vp")
             pos = (
                 int(vp.attrib.get("x", 0)),

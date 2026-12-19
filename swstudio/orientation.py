@@ -28,6 +28,12 @@ Mat3i = Tuple[int, int, int, int, int, int, int, int, int]
 
 IDENTITY_R: Mat3i = (1, 0, 0, 0, 1, 0, 0, 0, 1)
 
+# Native Stormworks vehicle XML serializer omits `<o r="...">` ONLY when the
+# rotation matrix equals `(0, 0, 1, -1, 0, 0, 0, -1, 0)` (NOT `IDENTITY_R`!).
+# Leaving `r` omitted on an identity-oriented part causes Stormworks to load it
+# rotated by SW_XML_OMITTED_R instead of IDENTITY_R.
+SW_XML_OMITTED_R: Mat3i = (0, 0, 1, -1, 0, 0, 0, -1, 0)
+
 # Stormworks surface/coupling orientation enum -> local unit normal vector
 ORI_TO_VEC: Dict[int, Vec3i] = {
     0: (1, 0, 0),
